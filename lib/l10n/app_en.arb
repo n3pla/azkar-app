@@ -74,5 +74,9 @@
   "manualLocationLatitudeLabel": "Latitude",
   "manualLocationLongitudeLabel": "Longitude",
   "manualLocationSaveButton": "Save",
-  "manualLocationInvalidMessage": "Enter valid coordinates (latitude -90 to 90, longitude -180 to 180)."
+  "manualLocationInvalidMessage": "Enter valid coordinates (latitude -90 to 90, longitude -180 to 180).",
+  "favoritesEmptyMessage": "No favorites yet. Tap the heart icon on any dhikr to add it here.",
+  "searchHintText": "Search azkar",
+  "searchPromptMessage": "Type to search across all azkar",
+  "searchNoResultsMessage": "No matching azkar found"
 }

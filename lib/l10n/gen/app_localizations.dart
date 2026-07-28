@@ -381,6 +381,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter valid coordinates (latitude -90 to 90, longitude -180 to 180).'**
   String get manualLocationInvalidMessage;
+
+  /// No description provided for @favoritesEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorites yet. Tap the heart icon on any dhikr to add it here.'**
+  String get favoritesEmptyMessage;
+
+  /// No description provided for @searchHintText.
+  ///
+  /// In en, this message translates to:
+  /// **'Search azkar'**
+  String get searchHintText;
+
+  /// No description provided for @searchPromptMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Type to search across all azkar'**
+  String get searchPromptMessage;
+
+  /// No description provided for @searchNoResultsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching azkar found'**
+  String get searchNoResultsMessage;
 }
 
 class _AppLocalizationsDelegate

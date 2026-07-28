@@ -164,4 +164,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get manualLocationInvalidMessage =>
       'Enter valid coordinates (latitude -90 to 90, longitude -180 to 180).';
+
+  @override
+  String get favoritesEmptyMessage =>
+      'No favorites yet. Tap the heart icon on any dhikr to add it here.';
+
+  @override
+  String get searchHintText => 'Search azkar';
+
+  @override
+  String get searchPromptMessage => 'Type to search across all azkar';
+
+  @override
+  String get searchNoResultsMessage => 'No matching azkar found';
 }

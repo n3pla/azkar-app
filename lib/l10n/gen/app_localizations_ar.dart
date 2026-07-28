@@ -163,4 +163,17 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get manualLocationInvalidMessage =>
       'أدخل إحداثيات صالحة (خط العرض من -90 إلى 90، وخط الطول من -180 إلى 180).';
+
+  @override
+  String get favoritesEmptyMessage =>
+      'لا توجد مفضلات بعد. اضغط على أيقونة القلب في أي ذكر لإضافته هنا.';
+
+  @override
+  String get searchHintText => 'ابحث في الأذكار';
+
+  @override
+  String get searchPromptMessage => 'اكتب للبحث في جميع الأذكار';
+
+  @override
+  String get searchNoResultsMessage => 'لم يتم العثور على أذكار مطابقة';
 }

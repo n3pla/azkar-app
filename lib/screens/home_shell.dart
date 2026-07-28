@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/gen/app_localizations.dart';
+import 'favorites_screen.dart';
 import 'home_tab.dart';
+import 'search_screen.dart';
 import 'settings_screen.dart';
 
 class HomeShell extends StatefulWidget {
@@ -20,8 +22,8 @@ class _HomeShellState extends State<HomeShell> {
 
     final tabs = [
       const HomeTab(),
-      _ComingSoonTab(message: l10n.comingSoonLabel),
-      _ComingSoonTab(message: l10n.comingSoonLabel),
+      const FavoritesScreen(),
+      const SearchScreen(),
       const SettingsScreen(),
     ];
     final titles = [
@@ -60,19 +62,6 @@ class _HomeShellState extends State<HomeShell> {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _ComingSoonTab extends StatelessWidget {
-  final String message;
-
-  const _ComingSoonTab({required this.message});
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Text(message, style: Theme.of(context).textTheme.titleMedium),
     );
   }
 }

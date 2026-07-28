@@ -165,4 +165,18 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get manualLocationInvalidMessage =>
       'Введите корректные координаты (широта от -90 до 90, долгота от -180 до 180).';
+
+  @override
+  String get favoritesEmptyMessage =>
+      'Пока нет избранного. Нажмите на значок сердца рядом с любым азкаром, чтобы добавить его сюда.';
+
+  @override
+  String get searchHintText => 'Поиск по азкарам';
+
+  @override
+  String get searchPromptMessage =>
+      'Начните вводить текст для поиска по всем азкарам';
+
+  @override
+  String get searchNoResultsMessage => 'Совпадений не найдено';
 }
