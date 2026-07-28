@@ -54,6 +54,7 @@ class AzkarApp extends StatelessWidget {
               GlobalCupertinoLocalizations.delegate,
             ],
             supportedLocales: AppLocalizations.supportedLocales,
+            navigatorObservers: [telegramController.navigatorObserver],
             home: const GreetingScreen(),
           );
         },

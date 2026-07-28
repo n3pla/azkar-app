@@ -35,7 +35,7 @@ class _HomeShellState extends State<HomeShell> {
 
     return Scaffold(
       appBar: AppBar(title: Text(titles[_selectedIndex])),
-      body: IndexedStack(index: _selectedIndex, children: tabs),
+      body: SafeArea(child: IndexedStack(index: _selectedIndex, children: tabs)),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
         onDestinationSelected: (index) =>
