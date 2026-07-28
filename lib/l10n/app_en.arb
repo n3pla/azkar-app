@@ -1,0 +1,71 @@
+{
+  "@@locale": "en",
+  "appTitle": "Azkar & Dhikr",
+  "tasbihCounterTitle": "Tasbih Counter",
+  "tasbihCounterSubtitle": "Free dhikr counter with haptic feedback",
+  "azkarCategoriesHeader": "Azkar Categories",
+  "azkarCountLabel": "{count} azkar",
+  "@azkarCountLabel": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "doneLabel": "Done",
+  "itemsLeftLabel": "{count} left",
+  "@itemsLeftLabel": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "resetTooltip": "Reset",
+  "categoryTitleMorning": "Morning Azkar",
+  "categoryTitleEvening": "Evening Azkar",
+  "categoryTitleAfterPrayer": "After Prayer",
+  "categoryTitleBeforeSleep": "Before Sleep",
+  "navHome": "Home",
+  "navFavorites": "Favorites",
+  "navSearch": "Search",
+  "navSettings": "Settings",
+  "comingSoonLabel": "Coming soon",
+  "showMoreLabel": "Show hadith & details",
+  "showLessLabel": "Hide details",
+  "hadithLabel": "Hadith",
+  "virtueLabel": "Virtue",
+  "referenceLabel": "Reference",
+  "settingsLanguageHeader": "Language",
+  "hijriDateLabel": "{day} {month} {year} AH",
+  "@hijriDateLabel": {
+    "placeholders": {
+      "day": { "type": "int" },
+      "month": { "type": "String" },
+      "year": { "type": "int" }
+    }
+  },
+  "prayerNextLabel": "Next: {prayer} — {time}",
+  "@prayerNextLabel": {
+    "placeholders": {
+      "prayer": { "type": "String" },
+      "time": { "type": "String" }
+    }
+  },
+  "prayerFajr": "Fajr",
+  "prayerSunrise": "Sunrise",
+  "prayerDhuhr": "Dhuhr",
+  "prayerAsr": "Asr",
+  "prayerMaghrib": "Maghrib",
+  "prayerIsha": "Isha",
+  "locationServiceDisabledMessage": "Location services are turned off. Enable them to see prayer times and Qibla direction.",
+  "locationPermissionDeniedMessage": "Location permission is needed to show prayer times and Qibla direction.",
+  "locationGenericErrorMessage": "Couldn't get your location. Please try again.",
+  "retryLabel": "Retry",
+  "qiblaTitle": "Qibla Direction",
+  "qiblaEntrySubtitle": "Find the direction to the Kaaba",
+  "qiblaBearingLabel": "{degrees}° from North",
+  "@qiblaBearingLabel": {
+    "placeholders": {
+      "degrees": { "type": "int" }
+    }
+  },
+  "qiblaCompassUnavailable": "A live compass isn't available on this device or browser. Here's the calculated direction based on your location:",
+  "settingsCalculationMethodHeader": "Prayer Calculation Method"
+}

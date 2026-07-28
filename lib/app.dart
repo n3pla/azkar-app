@@ -1,0 +1,50 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:provider/provider.dart';
+
+import 'controllers/favorites_controller.dart';
+import 'controllers/locale_controller.dart';
+import 'controllers/prayer_settings_controller.dart';
+import 'controllers/theme_controller.dart';
+import 'data/azkar_repository.dart';
+import 'l10n/gen/app_localizations.dart';
+import 'screens/greeting_screen.dart';
+import 'services/audio_service.dart';
+import 'theme/app_theme.dart';
+
+class AzkarApp extends StatelessWidget {
+  const AzkarApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => ThemeController()..load()),
+        ChangeNotifierProvider(create: (_) => LocaleController()..load()),
+        ChangeNotifierProvider(create: (_) => FavoritesController()..load()),
+        ChangeNotifierProvider(create: (_) => PrayerSettingsController()..load()),
+        ChangeNotifierProvider(create: (_) => AudioService()),
+        Provider(create: (_) => AzkarRepository()),
+      ],
+      child: Consumer2<ThemeController, LocaleController>(
+        builder: (context, themeController, localeController, _) {
+          return MaterialApp(
+            title: 'Azkar & Dhikr',
+            theme: AppTheme.light,
+            darkTheme: AppTheme.dark,
+            themeMode: themeController.themeMode,
+            locale: localeController.locale,
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const GreetingScreen(),
+          );
+        },
+      ),
+    );
+  }
+}
