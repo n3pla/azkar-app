@@ -141,4 +141,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsCalculationMethodHeader => 'Prayer Calculation Method';
+
+  @override
+  String get enterLocationManuallyButton => 'Enter location manually';
+
+  @override
+  String get manualLocationTitle => 'Enter Location Manually';
+
+  @override
+  String get manualLocationDescription =>
+      'Enter your coordinates to see prayer times and Qibla direction without GPS. You can find these by searching your city on Google Maps.';
+
+  @override
+  String get manualLocationLatitudeLabel => 'Latitude';
+
+  @override
+  String get manualLocationLongitudeLabel => 'Longitude';
+
+  @override
+  String get manualLocationSaveButton => 'Save';
+
+  @override
+  String get manualLocationInvalidMessage =>
+      'Enter valid coordinates (latitude -90 to 90, longitude -180 to 180).';
 }

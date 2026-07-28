@@ -142,4 +142,27 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsCalculationMethodHeader => 'Метод расчёта времени молитв';
+
+  @override
+  String get enterLocationManuallyButton => 'Ввести местоположение вручную';
+
+  @override
+  String get manualLocationTitle => 'Ввод местоположения вручную';
+
+  @override
+  String get manualLocationDescription =>
+      'Введите координаты, чтобы видеть время молитв и направление киблы без GPS. Их можно найти, найдя свой город в Google Maps.';
+
+  @override
+  String get manualLocationLatitudeLabel => 'Широта';
+
+  @override
+  String get manualLocationLongitudeLabel => 'Долгота';
+
+  @override
+  String get manualLocationSaveButton => 'Сохранить';
+
+  @override
+  String get manualLocationInvalidMessage =>
+      'Введите корректные координаты (широта от -90 до 90, долгота от -180 до 180).';
 }

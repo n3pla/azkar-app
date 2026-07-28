@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import '../controllers/prayer_settings_controller.dart';
 import '../l10n/gen/app_localizations.dart';
+import '../screens/manual_location_screen.dart';
 import '../services/location_service.dart';
 import '../services/prayer_time_service.dart';
 
@@ -23,7 +24,7 @@ class _PrayerTimesCardState extends State<PrayerTimesCard> {
   @override
   void initState() {
     super.initState();
-    _positionFuture = LocationService().getCurrentPosition();
+    _positionFuture = _loadPosition();
     // Recomputes the "next prayer" countdown text periodically; cheap local
     // arithmetic, no new location fetch or network call.
     _ticker = Timer.periodic(const Duration(seconds: 30), (_) {
@@ -35,6 +36,25 @@ class _PrayerTimesCardState extends State<PrayerTimesCard> {
   void dispose() {
     _ticker?.cancel();
     super.dispose();
+  }
+
+  Future<Position> _loadPosition() {
+    final settings = context.read<PrayerSettingsController>();
+    return LocationService().getPositionOrManual(
+      manualLatitude: settings.manualLatitude,
+      manualLongitude: settings.manualLongitude,
+    );
+  }
+
+  Future<void> _openManualLocation() async {
+    final saved = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(builder: (_) => const ManualLocationScreen()),
+    );
+    if (saved == true && mounted) {
+      setState(() {
+        _positionFuture = _loadPosition();
+      });
+    }
   }
 
   String _prayerLabel(AppLocalizations l10n, String key) => switch (key) {
@@ -78,14 +98,24 @@ class _PrayerTimesCardState extends State<PrayerTimesCard> {
                   l10n.locationPermissionDeniedMessage,
                 _ => l10n.locationGenericErrorMessage,
               };
-              return Row(
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(child: Text(message)),
-                  TextButton(
-                    onPressed: () => setState(() {
-                      _positionFuture = LocationService().getCurrentPosition();
-                    }),
-                    child: Text(l10n.retryLabel),
+                  Text(message),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      TextButton(
+                        onPressed: () => setState(() {
+                          _positionFuture = _loadPosition();
+                        }),
+                        child: Text(l10n.retryLabel),
+                      ),
+                      TextButton(
+                        onPressed: _openManualLocation,
+                        child: Text(l10n.enterLocationManuallyButton),
+                      ),
+                    ],
                   ),
                 ],
               );

@@ -67,5 +67,12 @@
     }
   },
   "qiblaCompassUnavailable": "A live compass isn't available on this device or browser. Here's the calculated direction based on your location:",
-  "settingsCalculationMethodHeader": "Prayer Calculation Method"
+  "settingsCalculationMethodHeader": "Prayer Calculation Method",
+  "enterLocationManuallyButton": "Enter location manually",
+  "manualLocationTitle": "Enter Location Manually",
+  "manualLocationDescription": "Enter your coordinates to see prayer times and Qibla direction without GPS. You can find these by searching your city on Google Maps.",
+  "manualLocationLatitudeLabel": "Latitude",
+  "manualLocationLongitudeLabel": "Longitude",
+  "manualLocationSaveButton": "Save",
+  "manualLocationInvalidMessage": "Enter valid coordinates (latitude -90 to 90, longitude -180 to 180)."
 }

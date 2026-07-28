@@ -42,6 +42,7 @@ extension type _JSBackButton._(JSObject _) implements JSObject {
 
 @JS()
 extension type _JSTelegramWebApp._(JSObject _) implements JSObject {
+  external String get initData;
   external String get colorScheme;
   external _JSInitDataUnsafe? get initDataUnsafe;
   external _JSThemeParams? get themeParams;
@@ -65,7 +66,12 @@ _JSTelegramWebApp? _lookupWebApp() {
 class TelegramBridge {
   final _JSTelegramWebApp? _webApp = _lookupWebApp();
 
-  bool get isAvailable => _webApp != null;
+  // Telegram's own telegram-web-app.js creates a window.Telegram.WebApp
+  // shim even when loaded standalone in a plain browser tab (with fallback
+  // defaults like colorScheme: 'light'), so object presence alone isn't
+  // enough to detect a real Telegram launch. `initData` is only a non-empty,
+  // signed string when actually opened from within Telegram.
+  bool get isAvailable => (_webApp?.initData ?? '').isNotEmpty;
 
   void ready() => _webApp?.ready();
 

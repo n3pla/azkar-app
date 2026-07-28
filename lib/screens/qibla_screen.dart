@@ -3,10 +3,13 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_compass/flutter_compass.dart';
+import 'package:provider/provider.dart';
 
+import '../controllers/prayer_settings_controller.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../services/location_service.dart';
 import '../services/qibla_calculator.dart';
+import 'manual_location_screen.dart';
 
 class QiblaScreen extends StatefulWidget {
   const QiblaScreen({super.key});
@@ -25,11 +28,26 @@ class _QiblaScreenState extends State<QiblaScreen> {
   }
 
   Future<double> _loadBearing() async {
-    final position = await LocationService().getCurrentPosition();
+    final settings = context.read<PrayerSettingsController>();
+    final position = await LocationService().getPositionOrManual(
+      manualLatitude: settings.manualLatitude,
+      manualLongitude: settings.manualLongitude,
+    );
     return qiblaBearing(
       latitude: position.latitude,
       longitude: position.longitude,
     );
+  }
+
+  Future<void> _openManualLocation() async {
+    final saved = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(builder: (_) => const ManualLocationScreen()),
+    );
+    if (saved == true && mounted) {
+      setState(() {
+        _bearingFuture = _loadBearing();
+      });
+    }
   }
 
   @override
@@ -49,6 +67,7 @@ class _QiblaScreenState extends State<QiblaScreen> {
               onRetry: () => setState(() {
                 _bearingFuture = _loadBearing();
               }),
+              onEnterManually: _openManualLocation,
             );
           }
           return _CompassView(qiblaBearingDegrees: snapshot.data!);
@@ -61,8 +80,13 @@ class _QiblaScreenState extends State<QiblaScreen> {
 class _LocationErrorState extends StatelessWidget {
   final Object? error;
   final VoidCallback onRetry;
+  final VoidCallback onEnterManually;
 
-  const _LocationErrorState({required this.error, required this.onRetry});
+  const _LocationErrorState({
+    required this.error,
+    required this.onRetry,
+    required this.onEnterManually,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -83,6 +107,11 @@ class _LocationErrorState extends StatelessWidget {
             Text(message, textAlign: TextAlign.center),
             const SizedBox(height: 16),
             FilledButton(onPressed: onRetry, child: Text(l10n.retryLabel)),
+            const SizedBox(height: 8),
+            TextButton(
+              onPressed: onEnterManually,
+              child: Text(l10n.enterLocationManuallyButton),
+            ),
           ],
         ),
       ),

@@ -140,4 +140,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsCalculationMethodHeader => 'طريقة حساب أوقات الصلاة';
+
+  @override
+  String get enterLocationManuallyButton => 'إدخال الموقع يدويًا';
+
+  @override
+  String get manualLocationTitle => 'إدخال الموقع يدويًا';
+
+  @override
+  String get manualLocationDescription =>
+      'أدخل إحداثياتك لعرض أوقات الصلاة واتجاه القبلة بدون GPS. يمكنك الحصول عليها بالبحث عن مدينتك في خرائط جوجل.';
+
+  @override
+  String get manualLocationLatitudeLabel => 'خط العرض';
+
+  @override
+  String get manualLocationLongitudeLabel => 'خط الطول';
+
+  @override
+  String get manualLocationSaveButton => 'حفظ';
+
+  @override
+  String get manualLocationInvalidMessage =>
+      'أدخل إحداثيات صالحة (خط العرض من -90 إلى 90، وخط الطول من -180 إلى 180).';
 }

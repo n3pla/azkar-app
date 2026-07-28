@@ -339,6 +339,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Prayer Calculation Method'**
   String get settingsCalculationMethodHeader;
+
+  /// No description provided for @enterLocationManuallyButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter location manually'**
+  String get enterLocationManuallyButton;
+
+  /// No description provided for @manualLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Location Manually'**
+  String get manualLocationTitle;
+
+  /// No description provided for @manualLocationDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your coordinates to see prayer times and Qibla direction without GPS. You can find these by searching your city on Google Maps.'**
+  String get manualLocationDescription;
+
+  /// No description provided for @manualLocationLatitudeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude'**
+  String get manualLocationLatitudeLabel;
+
+  /// No description provided for @manualLocationLongitudeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Longitude'**
+  String get manualLocationLongitudeLabel;
+
+  /// No description provided for @manualLocationSaveButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get manualLocationSaveButton;
+
+  /// No description provided for @manualLocationInvalidMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter valid coordinates (latitude -90 to 90, longitude -180 to 180).'**
+  String get manualLocationInvalidMessage;
 }
 
 class _AppLocalizationsDelegate
