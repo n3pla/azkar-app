@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 
 import '../controllers/prayer_settings_controller.dart';
 import '../l10n/gen/app_localizations.dart';
+import '../services/compass/web_compass.dart';
 import '../services/location_service.dart';
 import '../services/qibla_calculator.dart';
 import 'manual_location_screen.dart';
@@ -129,28 +130,58 @@ class _CompassView extends StatefulWidget {
 }
 
 class _CompassViewState extends State<_CompassView> {
-  StreamSubscription<CompassEvent>? _subscription;
+  StreamSubscription<CompassEvent>? _nativeSubscription;
+  StreamSubscription<double>? _webSubscription;
+  WebCompass? _webCompass;
   double? _heading;
-  bool _compassSupported = true;
+  bool _nativeAvailable = true;
+  bool _requestingPermission = false;
+  bool _permissionDenied = false;
 
   @override
   void initState() {
     super.initState();
     final events = FlutterCompass.events;
-    if (events == null) {
-      _compassSupported = false;
-    } else {
-      _subscription = events.listen((event) {
+    if (events != null) {
+      _nativeSubscription = events.listen((event) {
         if (event.heading != null) {
           setState(() => _heading = event.heading);
         }
+      });
+    } else {
+      // flutter_compass has no web implementation at all -- try the
+      // browser's own DeviceOrientationEvent API instead.
+      _nativeAvailable = false;
+      _webCompass = WebCompass();
+    }
+  }
+
+  Future<void> _enableWebCompass() async {
+    final compass = _webCompass;
+    if (compass == null) return;
+    setState(() => _requestingPermission = true);
+    // Must run inside this tap handler's call stack, per iOS Safari's
+    // requestPermission() user-gesture requirement.
+    final permission = await compass.requestPermission();
+    if (!mounted) return;
+    if (permission == CompassPermission.granted) {
+      _webSubscription = compass.headings.listen((heading) {
+        if (mounted) setState(() => _heading = heading);
+      });
+      setState(() => _requestingPermission = false);
+    } else {
+      setState(() {
+        _requestingPermission = false;
+        _permissionDenied = true;
       });
     }
   }
 
   @override
   void dispose() {
-    _subscription?.cancel();
+    _nativeSubscription?.cancel();
+    _webSubscription?.cancel();
+    _webCompass?.dispose();
     super.dispose();
   }
 
@@ -161,7 +192,13 @@ class _CompassViewState extends State<_CompassView> {
       widget.qiblaBearingDegrees.round(),
     );
 
-    if (!_compassSupported || _heading == null) {
+    if (_heading == null) {
+      final showEnableButton =
+          !_nativeAvailable &&
+          !_permissionDenied &&
+          !_requestingPermission &&
+          (_webCompass?.isSupported ?? false);
+
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -174,11 +211,21 @@ class _CompassViewState extends State<_CompassView> {
                 color: Theme.of(context).colorScheme.primary,
               ),
               const SizedBox(height: 24),
-              if (!_compassSupported) ...[
+              if (_requestingPermission)
+                const CircularProgressIndicator()
+              else if (showEnableButton) ...[
+                FilledButton(
+                  onPressed: _enableWebCompass,
+                  child: Text(l10n.qiblaEnableCompassButton),
+                ),
+                const SizedBox(height: 12),
+              ] else if (_nativeAvailable) ...[
+                const CircularProgressIndicator(),
+                const SizedBox(height: 12),
+              ] else ...[
                 Text(l10n.qiblaCompassUnavailable, textAlign: TextAlign.center),
                 const SizedBox(height: 12),
-              ] else
-                const CircularProgressIndicator(),
+              ],
               Text(
                 bearingText,
                 style: Theme.of(context).textTheme.headlineSmall,

@@ -140,6 +140,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'A live compass isn\'t available on this device or browser. Here\'s the calculated direction based on your location:';
 
   @override
+  String get qiblaEnableCompassButton => 'Enable compass';
+
+  @override
   String get settingsCalculationMethodHeader => 'Prayer Calculation Method';
 
   @override

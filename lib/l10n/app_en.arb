@@ -67,6 +67,7 @@
     }
   },
   "qiblaCompassUnavailable": "A live compass isn't available on this device or browser. Here's the calculated direction based on your location:",
+  "qiblaEnableCompassButton": "Enable compass",
   "settingsCalculationMethodHeader": "Prayer Calculation Method",
   "enterLocationManuallyButton": "Enter location manually",
   "manualLocationTitle": "Enter Location Manually",

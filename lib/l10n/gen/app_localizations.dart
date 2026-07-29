@@ -334,6 +334,12 @@ abstract class AppLocalizations {
   /// **'A live compass isn\'t available on this device or browser. Here\'s the calculated direction based on your location:'**
   String get qiblaCompassUnavailable;
 
+  /// No description provided for @qiblaEnableCompassButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable compass'**
+  String get qiblaEnableCompassButton;
+
   /// No description provided for @settingsCalculationMethodHeader.
   ///
   /// In en, this message translates to:

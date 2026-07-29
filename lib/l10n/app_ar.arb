@@ -39,6 +39,7 @@
   "qiblaEntrySubtitle": "تحديد اتجاه الكعبة",
   "qiblaBearingLabel": "{degrees}° من الشمال",
   "qiblaCompassUnavailable": "البوصلة الحية غير متاحة على هذا الجهاز أو المتصفح. إليك الاتجاه المحسوب بناءً على موقعك:",
+  "qiblaEnableCompassButton": "تفعيل البوصلة",
   "settingsCalculationMethodHeader": "طريقة حساب أوقات الصلاة",
   "enterLocationManuallyButton": "إدخال الموقع يدويًا",
   "manualLocationTitle": "إدخال الموقع يدويًا",

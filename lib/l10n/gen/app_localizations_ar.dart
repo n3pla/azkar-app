@@ -139,6 +139,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'البوصلة الحية غير متاحة على هذا الجهاز أو المتصفح. إليك الاتجاه المحسوب بناءً على موقعك:';
 
   @override
+  String get qiblaEnableCompassButton => 'تفعيل البوصلة';
+
+  @override
   String get settingsCalculationMethodHeader => 'طريقة حساب أوقات الصلاة';
 
   @override

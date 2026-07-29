@@ -39,6 +39,7 @@
   "qiblaEntrySubtitle": "Определить направление на Каабу",
   "qiblaBearingLabel": "{degrees}° от севера",
   "qiblaCompassUnavailable": "Live-компас недоступен на этом устройстве или в браузере. Вот направление, рассчитанное по вашему местоположению:",
+  "qiblaEnableCompassButton": "Включить компас",
   "settingsCalculationMethodHeader": "Метод расчёта времени молитв",
   "enterLocationManuallyButton": "Ввести местоположение вручную",
   "manualLocationTitle": "Ввод местоположения вручную",

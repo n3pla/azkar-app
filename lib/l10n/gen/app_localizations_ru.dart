@@ -141,6 +141,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Live-компас недоступен на этом устройстве или в браузере. Вот направление, рассчитанное по вашему местоположению:';
 
   @override
+  String get qiblaEnableCompassButton => 'Включить компас';
+
+  @override
   String get settingsCalculationMethodHeader => 'Метод расчёта времени молитв';
 
   @override
