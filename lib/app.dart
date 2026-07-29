@@ -12,6 +12,7 @@ import 'l10n/gen/app_localizations.dart';
 import 'screens/greeting_screen.dart';
 import 'services/audio_service.dart';
 import 'theme/app_theme.dart';
+import 'widgets/skin_transition.dart';
 
 class AzkarApp extends StatelessWidget {
   const AzkarApp({super.key});
@@ -68,6 +69,8 @@ class AzkarApp extends StatelessWidget {
             ],
             supportedLocales: AppLocalizations.supportedLocales,
             navigatorObservers: [telegramController.navigatorObserver],
+            builder: (context, child) =>
+                SkinTransitionOverlay(child: child!),
             home: const GreetingScreen(),
           );
         },

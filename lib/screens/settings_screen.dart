@@ -7,6 +7,7 @@ import '../controllers/theme_controller.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../services/prayer_time_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/skin_transition.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -51,7 +52,11 @@ class SettingsScreen extends StatelessWidget {
   void _selectSkin(BuildContext tileContext, AppSkin skin) {
     final box = tileContext.findRenderObject() as RenderBox;
     final origin = box.localToGlobal(box.size.center(Offset.zero));
-    tileContext.read<ThemeController>().selectSkin(skin, origin: origin);
+    final themeController = tileContext.read<ThemeController>();
+    SkinTransitionOverlay.of(tileContext).reveal(
+      origin: origin,
+      applyChange: () => themeController.selectSkin(skin, origin: origin),
+    );
   }
 
   @override
