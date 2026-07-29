@@ -15,15 +15,27 @@ class HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<HomeShell> {
   int _selectedIndex = 0;
+  final Set<int> _visitedIndices = {0};
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
+    // Built lazily (only once a tab has actually been visited, then kept
+    // alive) rather than all four up front: SearchScreen's autofocus
+    // TextField would otherwise silently steal keyboard focus on launch --
+    // IndexedStack only limits paint/hit-testing to the active child, not
+    // focus -- and all three of Home/Favorites/Search would fire
+    // AzkarRepository.loadCategories() concurrently before the user has
+    // even chosen a tab.
     final tabs = [
       const HomeTab(),
-      const FavoritesScreen(),
-      const SearchScreen(),
+      _visitedIndices.contains(1)
+          ? const FavoritesScreen()
+          : const SizedBox.shrink(),
+      _visitedIndices.contains(2)
+          ? const SearchScreen()
+          : const SizedBox.shrink(),
       const SettingsScreen(),
     ];
     final titles = [
@@ -38,8 +50,10 @@ class _HomeShellState extends State<HomeShell> {
       body: SafeArea(child: IndexedStack(index: _selectedIndex, children: tabs)),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
-        onDestinationSelected: (index) =>
-            setState(() => _selectedIndex = index),
+        onDestinationSelected: (index) => setState(() {
+          _selectedIndex = index;
+          _visitedIndices.add(index);
+        }),
         destinations: [
           NavigationDestination(
             icon: const Icon(Icons.home_outlined),

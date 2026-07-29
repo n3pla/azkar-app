@@ -241,12 +241,14 @@ class _CompassViewState extends State<_CompassView> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Transform.rotate(
-            angle: rotation,
-            child: Icon(
-              Icons.navigation,
-              size: 140,
-              color: Theme.of(context).colorScheme.primary,
+          RepaintBoundary(
+            child: Transform.rotate(
+              angle: rotation,
+              child: Icon(
+                Icons.navigation,
+                size: 140,
+                color: Theme.of(context).colorScheme.primary,
+              ),
             ),
           ),
           const SizedBox(height: 24),
