@@ -145,6 +145,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsCalculationMethodHeader => 'طريقة حساب أوقات الصلاة';
 
   @override
+  String get settingsThemeHeader => 'المظهر';
+
+  @override
+  String get themeSkinStone => 'حجري';
+
+  @override
+  String get themeSkinRose => 'وردي';
+
+  @override
+  String get themeSkinDark => 'ذهبي داكن';
+
+  @override
   String get enterLocationManuallyButton => 'إدخال الموقع يدويًا';
 
   @override

@@ -146,6 +146,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsCalculationMethodHeader => 'Prayer Calculation Method';
 
   @override
+  String get settingsThemeHeader => 'Theme';
+
+  @override
+  String get themeSkinStone => 'Stone';
+
+  @override
+  String get themeSkinRose => 'Rose';
+
+  @override
+  String get themeSkinDark => 'Dark Gold';
+
+  @override
   String get enterLocationManuallyButton => 'Enter location manually';
 
   @override

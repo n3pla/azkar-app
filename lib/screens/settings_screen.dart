@@ -3,8 +3,10 @@ import 'package:provider/provider.dart';
 
 import '../controllers/locale_controller.dart';
 import '../controllers/prayer_settings_controller.dart';
+import '../controllers/theme_controller.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../services/prayer_time_service.dart';
+import '../theme/app_theme.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -34,15 +36,57 @@ class SettingsScreen extends StatelessWidget {
     PrayerCalculationMethod.russiaAndKazakhstan: 'Russia / Kazakhstan (DUM)',
   };
 
+  static const _skins = [
+    (skin: AppSkin.stone, labelKey: 'themeSkinStone'),
+    (skin: AppSkin.rose, labelKey: 'themeSkinRose'),
+    (skin: AppSkin.dark, labelKey: 'themeSkinDark'),
+  ];
+
+  static String _skinLabel(AppLocalizations l10n, AppSkin skin) => switch (skin) {
+    AppSkin.stone => l10n.themeSkinStone,
+    AppSkin.rose => l10n.themeSkinRose,
+    AppSkin.dark => l10n.themeSkinDark,
+  };
+
+  void _selectSkin(BuildContext tileContext, AppSkin skin) {
+    final box = tileContext.findRenderObject() as RenderBox;
+    final origin = box.localToGlobal(box.size.center(Offset.zero));
+    tileContext.read<ThemeController>().selectSkin(skin, origin: origin);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final currentCode = context.watch<LocaleController>().locale.languageCode;
     final currentMethod = context.watch<PrayerSettingsController>().method;
+    final currentSkin = context.watch<ThemeController>().selectedSkin;
 
     return ListView(
       padding: const EdgeInsets.symmetric(vertical: 8),
       children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+          child: Text(
+            l10n.settingsThemeHeader,
+            style: Theme.of(
+              context,
+            ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
+          ),
+        ),
+        for (final entry in _skins)
+          Builder(
+            builder: (tileContext) => ListTile(
+              title: Text(_skinLabel(l10n, entry.skin)),
+              trailing: currentSkin == entry.skin
+                  ? Icon(
+                      Icons.check_circle,
+                      color: Theme.of(tileContext).colorScheme.primary,
+                    )
+                  : null,
+              onTap: () => _selectSkin(tileContext, entry.skin),
+            ),
+          ),
+        const Divider(height: 24),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
           child: Text(

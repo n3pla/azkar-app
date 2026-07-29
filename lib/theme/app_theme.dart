@@ -2,6 +2,22 @@ import 'package:flutter/material.dart';
 
 import '../services/telegram/telegram_models.dart';
 
+/// The three selectable visual skins, replacing a plain light/dark toggle.
+/// Each has its own art set under `assets/skins/<assetFolder>/` and
+/// `assets/categories/<assetFolder>/`.
+enum AppSkin { stone, rose, dark }
+
+extension AppSkinX on AppSkin {
+  Brightness get brightness =>
+      this == AppSkin.dark ? Brightness.dark : Brightness.light;
+
+  String get assetFolder => switch (this) {
+    AppSkin.stone => 'stone',
+    AppSkin.rose => 'rose',
+    AppSkin.dark => 'dark',
+  };
+}
+
 class AppTheme {
   AppTheme._();
 
@@ -10,15 +26,27 @@ class AppTheme {
   static const Color _gold = Color(0xFFC9A227);
   static const Color _offWhite = Color(0xFFF5F3EE);
 
+  static const Color _stoneBackground = Color(0xFFF5F2EA);
+  static const Color _stoneSurface = Color(0xFFFFFFFF);
+  static const Color _stoneAccent = Color(0xFFB08D57);
+  static const Color _stoneText = Color(0xFF3A342C);
+
+  static const Color _roseBackground = Color(0xFFFCECEF);
+  static const Color _roseSurface = Color(0xFFFFF6F8);
+  static const Color _roseAccent = Color(0xFFC97B92);
+  static const Color _roseText = Color(0xFF6B3A46);
+
+  static ThemeData forSkin(AppSkin skin) => switch (skin) {
+    AppSkin.stone => stone,
+    AppSkin.rose => rose,
+    AppSkin.dark => dark,
+  };
+
   static ThemeData get dark {
     final colorScheme = ColorScheme.fromSeed(
       seedColor: _gold,
       brightness: Brightness.dark,
-    ).copyWith(
-      surface: _darkBackground,
-      primary: _gold,
-      onSurface: _offWhite,
-    );
+    ).copyWith(surface: _darkBackground, primary: _gold, onSurface: _offWhite);
 
     return ThemeData(
       useMaterial3: true,
@@ -42,21 +70,51 @@ class AppTheme {
     );
   }
 
-  static ThemeData get light {
+  static ThemeData get stone {
     final colorScheme = ColorScheme.fromSeed(
-      seedColor: _gold,
+      seedColor: _stoneAccent,
       brightness: Brightness.light,
-    );
+    ).copyWith(surface: _stoneSurface, primary: _stoneAccent);
 
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
       colorScheme: colorScheme,
+      scaffoldBackgroundColor: _stoneBackground,
       cardTheme: CardThemeData(
+        color: _stoneSurface,
         elevation: 1,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
-      appBarTheme: const AppBarTheme(elevation: 0),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: _stoneBackground,
+        foregroundColor: _stoneText,
+        elevation: 0,
+      ),
+    );
+  }
+
+  static ThemeData get rose {
+    final colorScheme = ColorScheme.fromSeed(
+      seedColor: _roseAccent,
+      brightness: Brightness.light,
+    ).copyWith(surface: _roseSurface, primary: _roseAccent);
+
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.light,
+      colorScheme: colorScheme,
+      scaffoldBackgroundColor: _roseBackground,
+      cardTheme: CardThemeData(
+        color: _roseSurface,
+        elevation: 1,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      ),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: _roseBackground,
+        foregroundColor: _roseText,
+        elevation: 0,
+      ),
     );
   }
 
@@ -64,13 +122,14 @@ class AppTheme {
   /// not a full Material 3 tonal palette, so exact pixel parity with
   /// Telegram's own chrome isn't the goal; this gets visually "close enough"
   /// by seeding a ColorScheme off the button color and overriding the
-  /// surface/text slots directly where Telegram gives us real values.
+  /// surface/text slots directly where Telegram gives us real values. Used
+  /// only until the user explicitly picks one of the three skins above.
   static ThemeData fromTelegram(
     TelegramThemeParams? params,
     Brightness brightness,
   ) {
     if (params == null) {
-      return brightness == Brightness.dark ? dark : light;
+      return brightness == Brightness.dark ? dark : stone;
     }
 
     var colorScheme = ColorScheme.fromSeed(

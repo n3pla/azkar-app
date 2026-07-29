@@ -346,6 +346,30 @@ abstract class AppLocalizations {
   /// **'Prayer Calculation Method'**
   String get settingsCalculationMethodHeader;
 
+  /// No description provided for @settingsThemeHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsThemeHeader;
+
+  /// No description provided for @themeSkinStone.
+  ///
+  /// In en, this message translates to:
+  /// **'Stone'**
+  String get themeSkinStone;
+
+  /// No description provided for @themeSkinRose.
+  ///
+  /// In en, this message translates to:
+  /// **'Rose'**
+  String get themeSkinRose;
+
+  /// No description provided for @themeSkinDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark Gold'**
+  String get themeSkinDark;
+
   /// No description provided for @enterLocationManuallyButton.
   ///
   /// In en, this message translates to:

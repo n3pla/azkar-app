@@ -147,6 +147,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsCalculationMethodHeader => 'Метод расчёта времени молитв';
 
   @override
+  String get settingsThemeHeader => 'Тема';
+
+  @override
+  String get themeSkinStone => 'Камень';
+
+  @override
+  String get themeSkinRose => 'Роза';
+
+  @override
+  String get themeSkinDark => 'Тёмное золото';
+
+  @override
   String get enterLocationManuallyButton => 'Ввести местоположение вручную';
 
   @override

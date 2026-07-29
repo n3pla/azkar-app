@@ -30,22 +30,35 @@ class AzkarApp extends StatelessWidget {
       ],
       child: Consumer3<ThemeController, LocaleController, TelegramController>(
         builder: (context, themeController, localeController, telegramController, _) {
+          final selectedSkin = themeController.selectedSkin;
           final inTelegram = telegramController.isInTelegram;
-          final telegramTheme = inTelegram
-              ? AppTheme.fromTelegram(
-                  telegramController.themeParams,
-                  telegramController.brightness,
-                )
-              : null;
+
+          final ThemeData effectiveTheme;
+          final Brightness effectiveBrightness;
+          if (selectedSkin != null) {
+            // The user has explicitly picked a skin -- that wins over
+            // Telegram's own theme from here on, for this session and future
+            // ones, until they pick a different skin.
+            effectiveTheme = AppTheme.forSkin(selectedSkin);
+            effectiveBrightness = selectedSkin.brightness;
+          } else if (inTelegram) {
+            effectiveTheme = AppTheme.fromTelegram(
+              telegramController.themeParams,
+              telegramController.brightness,
+            );
+            effectiveBrightness = telegramController.brightness;
+          } else {
+            effectiveTheme = AppTheme.stone;
+            effectiveBrightness = Brightness.light;
+          }
+
           return MaterialApp(
             title: 'Azkar & Dhikr',
-            theme: telegramTheme ?? AppTheme.light,
-            darkTheme: telegramTheme ?? AppTheme.dark,
-            themeMode: inTelegram
-                ? (telegramController.brightness == Brightness.dark
-                    ? ThemeMode.dark
-                    : ThemeMode.light)
-                : themeController.themeMode,
+            theme: effectiveTheme,
+            darkTheme: effectiveTheme,
+            themeMode: effectiveBrightness == Brightness.dark
+                ? ThemeMode.dark
+                : ThemeMode.light,
             locale: localeController.locale,
             localizationsDelegates: const [
               AppLocalizations.delegate,
