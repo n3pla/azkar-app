@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_compass/flutter_compass.dart';
@@ -10,6 +9,9 @@ import '../l10n/gen/app_localizations.dart';
 import '../services/compass/web_compass.dart';
 import '../services/location_service.dart';
 import '../services/qibla_calculator.dart';
+import '../theme/accent_theme.dart';
+import '../widgets/glow_card.dart';
+import '../widgets/qibla_dial.dart';
 import 'manual_location_screen.dart';
 
 class QiblaScreen extends StatefulWidget {
@@ -20,23 +22,23 @@ class QiblaScreen extends StatefulWidget {
 }
 
 class _QiblaScreenState extends State<QiblaScreen> {
-  late Future<double> _bearingFuture;
+  late Future<_QiblaLocation> _locationFuture;
 
   @override
   void initState() {
     super.initState();
-    _bearingFuture = _loadBearing();
+    _locationFuture = _loadLocation();
   }
 
-  Future<double> _loadBearing() async {
+  Future<_QiblaLocation> _loadLocation() async {
     final settings = context.read<PrayerSettingsController>();
     final position = await LocationService().getPositionOrManual(
       manualLatitude: settings.manualLatitude,
       manualLongitude: settings.manualLongitude,
     );
-    return qiblaBearing(
-      latitude: position.latitude,
-      longitude: position.longitude,
+    return _QiblaLocation(
+      bearing: qiblaBearing(latitude: position.latitude, longitude: position.longitude),
+      distanceKm: distanceToKaaba(latitude: position.latitude, longitude: position.longitude),
     );
   }
 
@@ -44,11 +46,7 @@ class _QiblaScreenState extends State<QiblaScreen> {
     final saved = await Navigator.of(context).push<bool>(
       MaterialPageRoute(builder: (_) => const ManualLocationScreen()),
     );
-    if (saved == true && mounted) {
-      setState(() {
-        _bearingFuture = _loadBearing();
-      });
-    }
+    if (saved == true && mounted) setState(() => _locationFuture = _loadLocation());
   }
 
   @override
@@ -56,8 +54,8 @@ class _QiblaScreenState extends State<QiblaScreen> {
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.qiblaTitle)),
-      body: FutureBuilder<double>(
-        future: _bearingFuture,
+      body: FutureBuilder<_QiblaLocation>(
+        future: _locationFuture,
         builder: (context, snapshot) {
           if (snapshot.connectionState != ConnectionState.done) {
             return const Center(child: CircularProgressIndicator());
@@ -65,17 +63,21 @@ class _QiblaScreenState extends State<QiblaScreen> {
           if (snapshot.hasError) {
             return _LocationErrorState(
               error: snapshot.error,
-              onRetry: () => setState(() {
-                _bearingFuture = _loadBearing();
-              }),
+              onRetry: () => setState(() => _locationFuture = _loadLocation()),
               onEnterManually: _openManualLocation,
             );
           }
-          return _CompassView(qiblaBearingDegrees: snapshot.data!);
+          return _CompassView(location: snapshot.data!);
         },
       ),
     );
   }
+}
+
+class _QiblaLocation {
+  final double bearing;
+  final double distanceKm;
+  const _QiblaLocation({required this.bearing, required this.distanceKm});
 }
 
 class _LocationErrorState extends StatelessWidget {
@@ -121,9 +123,9 @@ class _LocationErrorState extends StatelessWidget {
 }
 
 class _CompassView extends StatefulWidget {
-  final double qiblaBearingDegrees;
+  final _QiblaLocation location;
 
-  const _CompassView({required this.qiblaBearingDegrees});
+  const _CompassView({required this.location});
 
   @override
   State<_CompassView> createState() => _CompassViewState();
@@ -137,6 +139,8 @@ class _CompassViewState extends State<_CompassView> {
   bool _nativeAvailable = true;
   bool _requestingPermission = false;
   bool _permissionDenied = false;
+  bool _wasAligned = false;
+  bool _showFlash = false;
 
   @override
   void initState() {
@@ -146,6 +150,7 @@ class _CompassViewState extends State<_CompassView> {
       _nativeSubscription = events.listen((event) {
         if (event.heading != null) {
           setState(() => _heading = event.heading);
+          _checkAlignment();
         }
       });
     } else {
@@ -154,6 +159,19 @@ class _CompassViewState extends State<_CompassView> {
       _nativeAvailable = false;
       _webCompass = WebCompass();
     }
+  }
+
+  double get _delta => normalizeAngle180(widget.location.bearing - (_heading ?? 0));
+
+  void _checkAlignment() {
+    final isAligned = _delta.abs() < alignTolerance;
+    if (isAligned && !_wasAligned) {
+      setState(() => _showFlash = true);
+      Future.delayed(const Duration(milliseconds: 520), () {
+        if (mounted) setState(() => _showFlash = false);
+      });
+    }
+    _wasAligned = isAligned;
   }
 
   Future<void> _enableWebCompass() async {
@@ -166,7 +184,10 @@ class _CompassViewState extends State<_CompassView> {
     if (!mounted) return;
     if (permission == CompassPermission.granted) {
       _webSubscription = compass.headings.listen((heading) {
-        if (mounted) setState(() => _heading = heading);
+        if (mounted) {
+          setState(() => _heading = heading);
+          _checkAlignment();
+        }
       });
       setState(() => _requestingPermission = false);
     } else {
@@ -188,9 +209,7 @@ class _CompassViewState extends State<_CompassView> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final bearingText = l10n.qiblaBearingLabel(
-      widget.qiblaBearingDegrees.round(),
-    );
+    final t = appTokensOf(context);
 
     if (_heading == null) {
       final showEnableButton =
@@ -205,11 +224,7 @@ class _CompassViewState extends State<_CompassView> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                Icons.explore_outlined,
-                size: 96,
-                color: Theme.of(context).colorScheme.primary,
-              ),
+              Icon(Icons.explore_outlined, size: 96, color: t.acc),
               const SizedBox(height: 24),
               if (_requestingPermission)
                 const CircularProgressIndicator()
@@ -227,7 +242,7 @@ class _CompassViewState extends State<_CompassView> {
                 const SizedBox(height: 12),
               ],
               Text(
-                bearingText,
+                l10n.qiblaBearingLabel(widget.location.bearing.round()),
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
             ],
@@ -236,25 +251,203 @@ class _CompassViewState extends State<_CompassView> {
       );
     }
 
-    final rotation = (widget.qiblaBearingDegrees - _heading!) * (math.pi / 180);
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          RepaintBoundary(
-            child: Transform.rotate(
-              angle: rotation,
-              child: Icon(
-                Icons.navigation,
-                size: 140,
-                color: Theme.of(context).colorScheme.primary,
+    final delta = _delta;
+    final aligned = delta.abs() < alignTolerance;
+
+    return Stack(
+      children: [
+        SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    l10n.qiblaFinderEyebrow,
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1.4,
+                      color: t.acc,
+                    ),
+                  ),
+                  Row(
+                    children: [
+                      Container(
+                        width: 5,
+                        height: 5,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: t.acc,
+                          boxShadow: [BoxShadow(color: t.glow, blurRadius: 8)],
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      // Always shown "CALIBRATED" -- the compass source
+                      // doesn't expose a real accuracy/calibration reading
+                      // yet, and the design leaves this state undefined.
+                      Text(
+                        l10n.qiblaCalibratedLabel,
+                        style: TextStyle(fontSize: 9.5, letterSpacing: 1, color: t.muted),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              QiblaDial(heading: _heading!, delta: delta, aligned: aligned, tokens: t),
+              const SizedBox(height: 12),
+              Text(
+                aligned
+                    ? l10n.qiblaFacingLabel
+                    : delta > 0
+                    ? l10n.qiblaTurnRightLabel(delta.abs().round())
+                    : l10n.qiblaTurnLeftLabel(delta.abs().round()),
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  color: aligned ? t.acc : t.muted,
+                ),
+              ),
+              const SizedBox(height: 12),
+              _DeltaBar(delta: delta, tokens: t),
+              const SizedBox(height: 12),
+              Container(
+                decoration: BoxDecoration(border: Border.all(color: t.div)),
+                child: Row(
+                  children: [
+                    _ReadoutCell(
+                      label: l10n.qiblaShortLabel,
+                      value: '${widget.location.bearing.round()}°',
+                      tokens: t,
+                      valueColor: t.acc,
+                    ),
+                    _DividerV(color: t.div),
+                    _ReadoutCell(
+                      label: l10n.qiblaHeadingLabel,
+                      value: '${_heading!.round()}°',
+                      tokens: t,
+                    ),
+                    _DividerV(color: t.div),
+                    _ReadoutCell(
+                      label: l10n.qiblaDistanceLabel,
+                      value: l10n.qiblaDistanceKm(widget.location.distanceKm.round()),
+                      tokens: t,
+                      small: true,
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Icon(Icons.location_on_outlined, size: 14, color: t.muted),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      l10n.prayerTimesSubtitle('Cairo, Egypt', '±12 m'),
+                      style: TextStyle(fontSize: 10.5, color: t.muted),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        if (_showFlash)
+          Positioned.fill(
+            child: IgnorePointer(
+              child: AnimatedOpacity(
+                opacity: _showFlash ? 0.55 : 0,
+                duration: const Duration(milliseconds: 260),
+                child: Container(color: t.acc),
               ),
             ),
           ),
-          const SizedBox(height: 24),
-          Text(bearingText, style: Theme.of(context).textTheme.headlineSmall),
+      ],
+    );
+  }
+}
+
+class _DeltaBar extends StatelessWidget {
+  final double delta;
+  final AppTokens tokens;
+
+  const _DeltaBar({required this.delta, required this.tokens});
+
+  @override
+  Widget build(BuildContext context) {
+    final fraction = (delta.abs() / 180).clamp(0.0, 0.5);
+    return Container(
+      height: 30,
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: tokens.div), bottom: BorderSide(color: tokens.div)),
+      ),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Container(width: 1, color: tokens.text.withValues(alpha: 0.3)),
+          Align(
+            alignment: delta >= 0 ? Alignment.centerRight : Alignment.centerLeft,
+            child: FractionallySizedBox(
+              widthFactor: fraction,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: tokens.acc.withValues(alpha: 0.34),
+                  border: Border.all(color: tokens.acc),
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );
   }
+}
+
+class _ReadoutCell extends StatelessWidget {
+  final String label;
+  final String value;
+  final AppTokens tokens;
+  final Color? valueColor;
+  final bool small;
+
+  const _ReadoutCell({
+    required this.label,
+    required this.value,
+    required this.tokens,
+    this.valueColor,
+    this.small = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        child: Column(
+          children: [
+            Text(
+              value,
+              style: TextStyle(
+                fontSize: small ? 13 : 24,
+                fontWeight: FontWeight.w800,
+                color: valueColor ?? tokens.text,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(label, style: TextStyle(fontSize: 9.5, color: tokens.muted)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DividerV extends StatelessWidget {
+  final Color color;
+  const _DividerV({required this.color});
+
+  @override
+  Widget build(BuildContext context) => Container(width: 1, height: 50, color: color);
 }

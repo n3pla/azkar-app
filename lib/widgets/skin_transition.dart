@@ -5,10 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
 /// Wraps the whole app and plays a circular-reveal transition (expanding
-/// outward from a given screen position) whenever a skin change is routed
-/// through [reveal] instead of applied directly. Degrades to an instant
-/// swap if the snapshot capture fails for any reason -- the actual theme
-/// change always happens either way, this only decides how it's presented.
+/// outward from a given screen position) whenever a theme change (dark/light
+/// or accent color) is routed through [reveal] instead of applied directly.
+/// Degrades to an instant swap if the snapshot capture fails for any reason
+/// -- the actual theme change always happens either way, this only decides
+/// how it's presented.
 class SkinTransitionOverlay extends StatefulWidget {
   final Widget child;
 
@@ -85,7 +86,12 @@ class SkinTransitionOverlayState extends State<SkinTransitionOverlay>
         _origin = origin;
         _maxRadius = maxRadius;
       });
-      await _controller.forward(from: 0);
+      final reduceMotion = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+      if (reduceMotion) {
+        _controller.value = 1;
+      } else {
+        await _controller.forward(from: 0);
+      }
     } catch (_) {
       // Snapshot/animation failed for any reason -- still apply the change,
       // just without the visual flourish.

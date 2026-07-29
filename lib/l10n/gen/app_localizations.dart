@@ -435,6 +435,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No matching azkar found'**
   String get searchNoResultsMessage;
+
+  /// No description provided for @navPrayerTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer Times'**
+  String get navPrayerTimes;
+
+  /// No description provided for @navStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get navStreak;
+
+  /// No description provided for @categoriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Azkar Categories'**
+  String get categoriesTitle;
+
+  /// No description provided for @seeAllLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'See all {count}'**
+  String seeAllLabel(int count);
+
+  /// No description provided for @recitedCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total} recited'**
+  String recitedCountLabel(int done, int total);
+
+  /// No description provided for @nextPrayerEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'NEXT PRAYER'**
+  String get nextPrayerEyebrow;
+
+  /// No description provided for @inDurationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'in {hours} hr {minutes} min'**
+  String inDurationLabel(int hours, int minutes);
+
+  /// No description provided for @inMinutesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'in {minutes} min'**
+  String inMinutesLabel(int minutes);
+
+  /// No description provided for @openLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get openLabel;
+
+  /// No description provided for @passedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Passed'**
+  String get passedLabel;
+
+  /// No description provided for @nextLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get nextLabel;
+
+  /// No description provided for @upcomingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get upcomingLabel;
+
+  /// No description provided for @streakRowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}-day streak'**
+  String streakRowLabel(int count);
+
+  /// No description provided for @streakKeepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it going'**
+  String get streakKeepGoing;
+
+  /// No description provided for @streakCurrentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get streakCurrentLabel;
+
+  /// No description provided for @streakBestLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Best'**
+  String get streakBestLabel;
+
+  /// No description provided for @streakCompletionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Completion'**
+  String get streakCompletionLabel;
+
+  /// No description provided for @streakFullLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get streakFullLabel;
+
+  /// No description provided for @streakPartialLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial'**
+  String get streakPartialLabel;
+
+  /// No description provided for @streakMissedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get streakMissedLabel;
+
+  /// No description provided for @streakDaysLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'days'**
+  String get streakDaysLabel;
+
+  /// No description provided for @settingsAppearanceHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearanceHeader;
+
+  /// No description provided for @appearanceLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get appearanceLight;
+
+  /// No description provided for @appearanceDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get appearanceDark;
+
+  /// No description provided for @settingsAccentHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Accent colour'**
+  String get settingsAccentHeader;
+
+  /// No description provided for @accentCustomHue.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom hue'**
+  String get accentCustomHue;
+
+  /// No description provided for @accentDerivedTokens.
+  ///
+  /// In en, this message translates to:
+  /// **'Derived tokens'**
+  String get accentDerivedTokens;
+
+  /// No description provided for @settingsPrayerSourceHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer time source'**
+  String get settingsPrayerSourceHeader;
+
+  /// No description provided for @prayerSourceOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get prayerSourceOnline;
+
+  /// No description provided for @prayerSourceOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get prayerSourceOffline;
+
+  /// No description provided for @prayerSourceOnlineDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetched from an authentic internet source, matching official published schedules.'**
+  String get prayerSourceOnlineDescription;
+
+  /// No description provided for @prayerSourceOfflineDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculated on-device with no network access. May be a few minutes off official times.'**
+  String get prayerSourceOfflineDescription;
+
+  /// No description provided for @settingsRemindersHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get settingsRemindersHeader;
+
+  /// No description provided for @reminderMorningAzkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning azkar'**
+  String get reminderMorningAzkar;
+
+  /// No description provided for @reminderEveningAzkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening azkar'**
+  String get reminderEveningAzkar;
+
+  /// No description provided for @reminderPrayerTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times'**
+  String get reminderPrayerTimes;
+
+  /// No description provided for @qiblaFinderEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'QIBLA FINDER'**
+  String get qiblaFinderEyebrow;
+
+  /// No description provided for @qiblaCalibratedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'CALIBRATED'**
+  String get qiblaCalibratedLabel;
+
+  /// No description provided for @qiblaFacingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Facing the Qibla'**
+  String get qiblaFacingLabel;
+
+  /// No description provided for @qiblaTurnLeftLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn {degrees}° left'**
+  String qiblaTurnLeftLabel(int degrees);
+
+  /// No description provided for @qiblaTurnRightLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn {degrees}° right'**
+  String qiblaTurnRightLabel(int degrees);
+
+  /// No description provided for @qiblaHeadingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Heading'**
+  String get qiblaHeadingLabel;
+
+  /// No description provided for @qiblaDistanceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'To Mecca'**
+  String get qiblaDistanceLabel;
+
+  /// No description provided for @qiblaDistanceKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String qiblaDistanceKm(int km);
+
+  /// No description provided for @qiblaShortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Qibla'**
+  String get qiblaShortLabel;
+
+  /// No description provided for @tasbihTargetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get tasbihTargetLabel;
+
+  /// No description provided for @tasbihTapToCount.
+  ///
+  /// In en, this message translates to:
+  /// **'tap to count'**
+  String get tasbihTapToCount;
+
+  /// No description provided for @prayerTimesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{city} · {time}'**
+  String prayerTimesSubtitle(String city, String time);
 }
 
 class _AppLocalizationsDelegate

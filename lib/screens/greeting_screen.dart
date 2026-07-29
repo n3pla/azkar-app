@@ -36,6 +36,7 @@ class _GreetingScreenState extends State<GreetingScreen> {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final muted = colorScheme.onSurface.withValues(alpha: 0.66);
 
     return Scaffold(
       body: GestureDetector(
@@ -56,9 +57,9 @@ class _GreetingScreenState extends State<GreetingScreen> {
                 ),
               ),
               const SizedBox(height: 12),
-              const Text('Peace be upon you', style: TextStyle(fontSize: 18)),
+              Text('Peace be upon you', style: TextStyle(fontSize: 18, color: muted)),
               const SizedBox(height: 4),
-              const Text('Мир вам', style: TextStyle(fontSize: 18)),
+              Text('Мир вам', style: TextStyle(fontSize: 18, color: muted)),
             ],
           ),
         ),

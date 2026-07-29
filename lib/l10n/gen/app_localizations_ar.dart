@@ -191,4 +191,168 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get searchNoResultsMessage => 'لم يتم العثور على أذكار مطابقة';
+
+  @override
+  String get navPrayerTimes => 'مواقيت الصلاة';
+
+  @override
+  String get navStreak => 'المتابعة';
+
+  @override
+  String get categoriesTitle => 'فئات الأذكار';
+
+  @override
+  String seeAllLabel(int count) {
+    return 'عرض الكل ($count)';
+  }
+
+  @override
+  String recitedCountLabel(int done, int total) {
+    return '$done / $total مقروء';
+  }
+
+  @override
+  String get nextPrayerEyebrow => 'الصلاة القادمة';
+
+  @override
+  String inDurationLabel(int hours, int minutes) {
+    return 'بعد $hours س $minutes د';
+  }
+
+  @override
+  String inMinutesLabel(int minutes) {
+    return 'بعد $minutes د';
+  }
+
+  @override
+  String get openLabel => 'فتح';
+
+  @override
+  String get passedLabel => 'انتهت';
+
+  @override
+  String get nextLabel => 'القادمة';
+
+  @override
+  String get upcomingLabel => 'قادمة';
+
+  @override
+  String streakRowLabel(int count) {
+    return 'متابعة $count أيام';
+  }
+
+  @override
+  String get streakKeepGoing => 'واصل التقدم';
+
+  @override
+  String get streakCurrentLabel => 'الحالية';
+
+  @override
+  String get streakBestLabel => 'الأفضل';
+
+  @override
+  String get streakCompletionLabel => 'الإنجاز';
+
+  @override
+  String get streakFullLabel => 'مكتمل';
+
+  @override
+  String get streakPartialLabel => 'جزئي';
+
+  @override
+  String get streakMissedLabel => 'فائت';
+
+  @override
+  String get streakDaysLabel => 'يوم';
+
+  @override
+  String get settingsAppearanceHeader => 'المظهر';
+
+  @override
+  String get appearanceLight => 'نهاري';
+
+  @override
+  String get appearanceDark => 'ليلي';
+
+  @override
+  String get settingsAccentHeader => 'اللون المميز';
+
+  @override
+  String get accentCustomHue => 'درجة مخصصة';
+
+  @override
+  String get accentDerivedTokens => 'الألوان المشتقة';
+
+  @override
+  String get settingsPrayerSourceHeader => 'مصدر أوقات الصلاة';
+
+  @override
+  String get prayerSourceOnline => 'عبر الإنترنت';
+
+  @override
+  String get prayerSourceOffline => 'دون اتصال';
+
+  @override
+  String get prayerSourceOnlineDescription =>
+      'تُجلب من مصدر موثوق عبر الإنترنت، مطابقة للمواقيت الرسمية المنشورة.';
+
+  @override
+  String get prayerSourceOfflineDescription =>
+      'تُحسب على الجهاز دون اتصال بالإنترنت. قد تختلف بضع دقائق عن المواقيت الرسمية.';
+
+  @override
+  String get settingsRemindersHeader => 'التنبيهات';
+
+  @override
+  String get reminderMorningAzkar => 'أذكار الصباح';
+
+  @override
+  String get reminderEveningAzkar => 'أذكار المساء';
+
+  @override
+  String get reminderPrayerTimes => 'مواقيت الصلاة';
+
+  @override
+  String get qiblaFinderEyebrow => 'تحديد القبلة';
+
+  @override
+  String get qiblaCalibratedLabel => 'معايَر';
+
+  @override
+  String get qiblaFacingLabel => 'أنت تواجه القبلة';
+
+  @override
+  String qiblaTurnLeftLabel(int degrees) {
+    return 'أدر $degrees° يسارًا';
+  }
+
+  @override
+  String qiblaTurnRightLabel(int degrees) {
+    return 'أدر $degrees° يمينًا';
+  }
+
+  @override
+  String get qiblaHeadingLabel => 'الاتجاه';
+
+  @override
+  String get qiblaDistanceLabel => 'إلى مكة';
+
+  @override
+  String qiblaDistanceKm(int km) {
+    return '$km كم';
+  }
+
+  @override
+  String get qiblaShortLabel => 'القبلة';
+
+  @override
+  String get tasbihTargetLabel => 'الهدف';
+
+  @override
+  String get tasbihTapToCount => 'اضغط للعد';
+
+  @override
+  String prayerTimesSubtitle(String city, String time) {
+    return '$city · $time';
+  }
 }

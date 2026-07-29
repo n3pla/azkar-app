@@ -7,9 +7,15 @@ class PrayerSettingsController extends ChangeNotifier {
   static const _prefsKey = 'prayer_calculation_method';
   static const _manualLatKey = 'manual_location_latitude';
   static const _manualLngKey = 'manual_location_longitude';
+  static const _sourceKey = 'prayer_time_source';
 
   PrayerCalculationMethod _method = PrayerCalculationMethod.muslimWorldLeague;
   PrayerCalculationMethod get method => _method;
+
+  // Defaults to online: an authentic published source is preferred over a
+  // local astronomical approximation whenever the network is available.
+  PrayerSource _source = PrayerSource.online;
+  PrayerSource get source => _source;
 
   double? _manualLatitude;
   double? _manualLongitude;
@@ -29,6 +35,13 @@ class PrayerSettingsController extends ChangeNotifier {
     }
     _manualLatitude = prefs.getDouble(_manualLatKey);
     _manualLongitude = prefs.getDouble(_manualLngKey);
+    final storedSource = prefs.getString(_sourceKey);
+    if (storedSource != null) {
+      _source = PrayerSource.values.firstWhere(
+        (value) => value.name == storedSource,
+        orElse: () => PrayerSource.online,
+      );
+    }
     notifyListeners();
   }
 
@@ -37,6 +50,13 @@ class PrayerSettingsController extends ChangeNotifier {
     notifyListeners();
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_prefsKey, method.name);
+  }
+
+  Future<void> setSource(PrayerSource source) async {
+    _source = source;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_sourceKey, source.name);
   }
 
   Future<void> setManualLocation(double latitude, double longitude) async {

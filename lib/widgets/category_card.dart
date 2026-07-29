@@ -1,134 +1,109 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
-import '../controllers/theme_controller.dart';
-import '../theme/app_theme.dart';
-import '../theme/category_style.dart';
-import 'arch_clipper.dart';
-import 'sprite_crop.dart';
+import 'glow_card.dart';
+import 'progress_ring.dart';
 
+/// A category tile: accent icon, title, dhikr count, and an optional
+/// progress ring -- replacing the old photographic arch-framed card (no
+/// more bespoke marble art in the new design). A decorative circle outline
+/// bleeds off one corner, per the design handoff's Categories/Home spec.
 class CategoryCard extends StatelessWidget {
-  final String categoryId;
+  final IconData icon;
   final String title;
   final String subtitle;
   final VoidCallback onTap;
+  /// 0..1 completion, or null to omit the ring (used in the Home preview).
+  final double? progress;
 
   const CategoryCard({
     super.key,
-    required this.categoryId,
+    required this.icon,
     required this.title,
     required this.subtitle,
     required this.onTap,
+    this.progress,
   });
 
   @override
   Widget build(BuildContext context) {
-    // Only the Stone skin has real art so far; fall back to it rather than
-    // trying (and failing) to load images that don't exist yet for Rose/Dark.
-    final skin =
-        context.watch<ThemeController>().selectedSkin ?? AppSkin.stone;
-    final folder = 'assets/skins/${skin.assetFolder}';
-    final imagePath = '$folder/${categoryImageFile(categoryId)}';
-    final framePath = '$folder/card_frame.png';
-    final floralPath = '$folder/floral_accent.png';
+    final t = appTokensOf(context);
+    final railOpacity = progress == null
+        ? 0.12
+        : progress! >= 1
+        ? 0.9
+        : progress! > 0
+        ? 0.45
+        : 0.12;
 
     return GestureDetector(
       onTap: onTap,
-      child: AspectRatio(
-        // card_frame.png's own aspect ratio (408x491) -- keeping the card
-        // this shape is what makes the frame overlay line up correctly.
-        aspectRatio: 408 / 491,
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final height = constraints.maxHeight;
-            // Same springline/base fractions measured for ArchClipper.
-            final springlineY = height * 0.47;
-            final baseY = height * 0.86;
-
-            return Stack(
-              fit: StackFit.expand,
-              children: [
-                ClipPath(
-                  clipper: const ArchClipper(),
-                  child: Image.asset(
-                    imagePath,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) => ColoredBox(
-                      color: Theme.of(
-                        context,
-                      ).colorScheme.surfaceContainerHighest,
-                    ),
+      child: ClipRect(
+        child: Stack(
+          children: [
+            Positioned(
+              right: -30,
+              bottom: -30,
+              child: Container(
+                width: 92,
+                height: 92,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: t.acc.withValues(alpha: 0.14)),
+                ),
+              ),
+            ),
+            Container(
+              decoration: BoxDecoration(
+                color: t.tile,
+                border: Border(
+                  left: BorderSide(
+                    color: t.acc.withValues(alpha: railOpacity),
+                    width: 2,
                   ),
+                  top: BorderSide(color: t.div),
+                  right: BorderSide(color: t.div),
+                  bottom: BorderSide(color: t.div),
                 ),
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  top: springlineY,
-                  bottom: height - baseY,
-                  child: const DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [Color(0xA6000000), Colors.transparent],
-                        begin: Alignment.bottomCenter,
-                        end: Alignment.topCenter,
-                      ),
-                    ),
-                  ),
-                ),
-                Image.asset(
-                  framePath,
-                  fit: BoxFit.fill,
-                  errorBuilder: (context, error, stackTrace) =>
-                      const SizedBox.shrink(),
-                ),
-                Positioned(
-                  right: constraints.maxWidth * 0.06,
-                  top: height * 0.03,
-                  child: SpriteCrop(
-                    assetPath: floralPath,
-                    column: 0,
-                    row: 0,
-                    columns: 5,
-                    rows: 2,
-                    width: 30,
-                    height: 33,
-                  ),
-                ),
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: height - baseY + 8,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 24),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          title,
-                          textAlign: TextAlign.center,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 15,
-                            fontWeight: FontWeight.bold,
-                          ),
+              ),
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Icon(icon, color: t.acc, size: 20),
+                      if (progress != null)
+                        ProgressRing(
+                          progress: progress!,
+                          size: 26,
+                          strokeWidth: 3,
+                          trackColor: t.text.withValues(alpha: 0.14),
+                          color: t.acc,
+                          glowColor: t.glow,
                         ),
-                        Text(
-                          subtitle,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.85),
-                            fontSize: 11,
-                          ),
-                        ),
-                      ],
-                    ),
+                    ],
                   ),
-                ),
-              ],
-            );
-          },
+                  const SizedBox(height: 12),
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w600,
+                      color: t.text,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    subtitle,
+                    style: TextStyle(fontSize: 11, color: t.muted),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

@@ -1,174 +1,83 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
-import '../services/telegram/telegram_models.dart';
+import '../widgets/glow_card.dart';
+import 'accent_theme.dart';
 
-/// The three selectable visual skins, replacing a plain light/dark toggle.
-/// Each has its own art set under `assets/skins/<assetFolder>/` and
-/// `assets/categories/<assetFolder>/`.
-enum AppSkin { stone, rose, dark }
-
-extension AppSkinX on AppSkin {
-  Brightness get brightness =>
-      this == AppSkin.dark ? Brightness.dark : Brightness.light;
-
-  String get assetFolder => switch (this) {
-    AppSkin.stone => 'stone',
-    AppSkin.rose => 'rose',
-    AppSkin.dark => 'dark',
-  };
-}
-
+/// Builds the app's [ThemeData] from the accent-derived [AppTokens].
+///
+/// Replaces the old fixed Stone/Rose/Dark skin system: there is now exactly
+/// one theme shape, parameterised by the 10 computed tokens. Border radius
+/// is 0 everywhere by default -- the design's only rounded elements (the nav
+/// pill, circular buttons/dots/toggles) opt in to rounding explicitly at the
+/// widget level rather than through the theme.
 class AppTheme {
   AppTheme._();
 
-  static const Color _darkBackground = Color(0xFF121417);
-  static const Color _darkSurface = Color(0xFF1B1E22);
-  static const Color _gold = Color(0xFFC9A227);
-  static const Color _offWhite = Color(0xFFF5F3EE);
-
-  static const Color _stoneBackground = Color(0xFFF5F2EA);
-  static const Color _stoneSurface = Color(0xFFFFFFFF);
-  static const Color _stoneAccent = Color(0xFFB08D57);
-  static const Color _stoneText = Color(0xFF3A342C);
-
-  static const Color _roseBackground = Color(0xFFFCECEF);
-  static const Color _roseSurface = Color(0xFFFFF6F8);
-  static const Color _roseAccent = Color(0xFFC97B92);
-  static const Color _roseText = Color(0xFF6B3A46);
-
-  static ThemeData forSkin(AppSkin skin) => switch (skin) {
-    AppSkin.stone => stone,
-    AppSkin.rose => rose,
-    AppSkin.dark => dark,
-  };
-
-  static ThemeData get dark {
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: _gold,
-      brightness: Brightness.dark,
-    ).copyWith(surface: _darkBackground, primary: _gold, onSurface: _offWhite);
+  static ThemeData build(AppTokens t, {required String fontFamily}) {
+    final colorScheme = ColorScheme(
+      brightness: relLum(t.bg) < 0.5 ? Brightness.dark : Brightness.light,
+      primary: t.acc,
+      onPrimary: t.onAcc,
+      secondary: t.acc2,
+      onSecondary: t.onAcc,
+      error: const Color(0xFFE5484D),
+      onError: Colors.white,
+      surface: t.surface,
+      onSurface: t.text,
+    );
 
     return ThemeData(
       useMaterial3: true,
-      brightness: Brightness.dark,
+      brightness: colorScheme.brightness,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: _darkBackground,
+      fontFamily: fontFamily == 'Manrope' ? null : fontFamily,
+      scaffoldBackgroundColor: t.bg,
+      splashFactory: NoSplash.splashFactory,
+      dividerColor: t.div,
+      dividerTheme: DividerThemeData(color: t.div, thickness: 1, space: 1),
       cardTheme: CardThemeData(
-        color: _darkSurface,
+        color: t.tile,
         elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      ),
-      appBarTheme: const AppBarTheme(
-        backgroundColor: _darkBackground,
-        foregroundColor: _offWhite,
-        elevation: 0,
-      ),
-      textTheme: ThemeData.dark().textTheme.apply(
-        bodyColor: _offWhite,
-        displayColor: _offWhite,
-      ),
-    );
-  }
-
-  static ThemeData get stone {
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: _stoneAccent,
-      brightness: Brightness.light,
-    ).copyWith(surface: _stoneSurface, primary: _stoneAccent);
-
-    return ThemeData(
-      useMaterial3: true,
-      brightness: Brightness.light,
-      colorScheme: colorScheme,
-      scaffoldBackgroundColor: _stoneBackground,
-      cardTheme: CardThemeData(
-        color: _stoneSurface,
-        elevation: 1,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      ),
-      appBarTheme: const AppBarTheme(
-        backgroundColor: _stoneBackground,
-        foregroundColor: _stoneText,
-        elevation: 0,
-      ),
-    );
-  }
-
-  static ThemeData get rose {
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: _roseAccent,
-      brightness: Brightness.light,
-    ).copyWith(surface: _roseSurface, primary: _roseAccent);
-
-    return ThemeData(
-      useMaterial3: true,
-      brightness: Brightness.light,
-      colorScheme: colorScheme,
-      scaffoldBackgroundColor: _roseBackground,
-      cardTheme: CardThemeData(
-        color: _roseSurface,
-        elevation: 1,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      ),
-      appBarTheme: const AppBarTheme(
-        backgroundColor: _roseBackground,
-        foregroundColor: _roseText,
-        elevation: 0,
-      ),
-    );
-  }
-
-  /// Builds a theme from Telegram's `themeParams` — a flat set of ~7 colors,
-  /// not a full Material 3 tonal palette, so exact pixel parity with
-  /// Telegram's own chrome isn't the goal; this gets visually "close enough"
-  /// by seeding a ColorScheme off the button color and overriding the
-  /// surface/text slots directly where Telegram gives us real values. Used
-  /// only until the user explicitly picks one of the three skins above.
-  static ThemeData fromTelegram(
-    TelegramThemeParams? params,
-    Brightness brightness,
-  ) {
-    if (params == null) {
-      return brightness == Brightness.dark ? dark : stone;
-    }
-
-    var colorScheme = ColorScheme.fromSeed(
-      seedColor: params.buttonColor ?? _gold,
-      brightness: brightness,
-    );
-    if (params.backgroundColor != null) {
-      colorScheme = colorScheme.copyWith(surface: params.backgroundColor);
-    }
-    if (params.textColor != null) {
-      colorScheme = colorScheme.copyWith(onSurface: params.textColor);
-    }
-
-    final backgroundColor =
-        params.backgroundColor ??
-        (brightness == Brightness.dark ? _darkBackground : null);
-    final baseTextTheme = (brightness == Brightness.dark
-        ? ThemeData.dark()
-        : ThemeData.light()).textTheme;
-
-    return ThemeData(
-      useMaterial3: true,
-      brightness: brightness,
-      colorScheme: colorScheme,
-      scaffoldBackgroundColor: backgroundColor,
-      cardTheme: CardThemeData(
-        color: params.secondaryBackgroundColor,
-        elevation: brightness == Brightness.dark ? 0 : 1,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.zero,
+          side: BorderSide(color: t.div),
+        ),
       ),
       appBarTheme: AppBarTheme(
-        backgroundColor: backgroundColor,
-        foregroundColor: params.textColor,
+        backgroundColor: t.bg,
+        foregroundColor: t.text,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
       ),
-      textTheme: baseTextTheme.apply(
-        bodyColor: params.textColor,
-        displayColor: params.textColor,
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: t.surface.withValues(alpha: 0.78),
+        indicatorColor: t.acc.withValues(alpha: 0.2),
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
       ),
+      textTheme:
+          (fontFamily == 'Manrope'
+                  ? GoogleFonts.manropeTextTheme(
+                      ThemeData(brightness: colorScheme.brightness).textTheme,
+                    )
+                  : ThemeData(
+                      brightness: colorScheme.brightness,
+                    ).textTheme.apply(fontFamily: fontFamily))
+              .apply(bodyColor: t.text, displayColor: t.text),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: t.tile,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.zero,
+          borderSide: BorderSide(color: t.div),
+        ),
+      ),
+      textSelectionTheme: TextSelectionThemeData(cursorColor: t.acc),
+      progressIndicatorTheme: ProgressIndicatorThemeData(color: t.acc),
+      iconTheme: IconThemeData(color: t.acc),
+      extensions: [AppTokensExtension(t)],
     );
   }
 }

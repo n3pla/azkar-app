@@ -83,5 +83,89 @@
   "favoritesEmptyMessage": "No favorites yet. Tap the heart icon on any dhikr to add it here.",
   "searchHintText": "Search azkar",
   "searchPromptMessage": "Type to search across all azkar",
-  "searchNoResultsMessage": "No matching azkar found"
+  "searchNoResultsMessage": "No matching azkar found",
+  "navPrayerTimes": "Prayer Times",
+  "navStreak": "Streak",
+  "categoriesTitle": "Azkar Categories",
+  "seeAllLabel": "See all {count}",
+  "@seeAllLabel": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "recitedCountLabel": "{done} / {total} recited",
+  "@recitedCountLabel": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "nextPrayerEyebrow": "NEXT PRAYER",
+  "inDurationLabel": "in {hours} hr {minutes} min",
+  "@inDurationLabel": {
+    "placeholders": {
+      "hours": { "type": "int" },
+      "minutes": { "type": "int" }
+    }
+  },
+  "inMinutesLabel": "in {minutes} min",
+  "@inMinutesLabel": {
+    "placeholders": { "minutes": { "type": "int" } }
+  },
+  "openLabel": "Open",
+  "passedLabel": "Passed",
+  "nextLabel": "Next",
+  "upcomingLabel": "Upcoming",
+  "streakRowLabel": "{count}-day streak",
+  "@streakRowLabel": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "streakKeepGoing": "Keep it going",
+  "streakCurrentLabel": "Current",
+  "streakBestLabel": "Best",
+  "streakCompletionLabel": "Completion",
+  "streakFullLabel": "Full",
+  "streakPartialLabel": "Partial",
+  "streakMissedLabel": "Missed",
+  "streakDaysLabel": "days",
+  "settingsAppearanceHeader": "Appearance",
+  "appearanceLight": "Light",
+  "appearanceDark": "Dark",
+  "settingsAccentHeader": "Accent colour",
+  "accentCustomHue": "Custom hue",
+  "accentDerivedTokens": "Derived tokens",
+  "settingsPrayerSourceHeader": "Prayer time source",
+  "prayerSourceOnline": "Online",
+  "prayerSourceOffline": "Offline",
+  "prayerSourceOnlineDescription": "Fetched from an authentic internet source, matching official published schedules.",
+  "prayerSourceOfflineDescription": "Calculated on-device with no network access. May be a few minutes off official times.",
+  "settingsRemindersHeader": "Reminders",
+  "reminderMorningAzkar": "Morning azkar",
+  "reminderEveningAzkar": "Evening azkar",
+  "reminderPrayerTimes": "Prayer times",
+  "qiblaFinderEyebrow": "QIBLA FINDER",
+  "qiblaCalibratedLabel": "CALIBRATED",
+  "qiblaFacingLabel": "Facing the Qibla",
+  "qiblaTurnLeftLabel": "Turn {degrees}° left",
+  "@qiblaTurnLeftLabel": {
+    "placeholders": { "degrees": { "type": "int" } }
+  },
+  "qiblaTurnRightLabel": "Turn {degrees}° right",
+  "@qiblaTurnRightLabel": {
+    "placeholders": { "degrees": { "type": "int" } }
+  },
+  "qiblaHeadingLabel": "Heading",
+  "qiblaDistanceLabel": "To Mecca",
+  "qiblaDistanceKm": "{km} km",
+  "@qiblaDistanceKm": {
+    "placeholders": { "km": { "type": "int" } }
+  },
+  "qiblaShortLabel": "Qibla",
+  "tasbihTargetLabel": "Target",
+  "tasbihTapToCount": "tap to count",
+  "prayerTimesSubtitle": "{city} · {time}",
+  "@prayerTimesSubtitle": {
+    "placeholders": {
+      "city": { "type": "String" },
+      "time": { "type": "String" }
+    }
+  }
 }

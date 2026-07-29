@@ -1,4 +1,12 @@
+import 'dart:convert';
+
 import 'package:adhan_dart/adhan_dart.dart';
+import 'package:http/http.dart' as http;
+
+/// Where prayer times are sourced from. Defaults to online: an authentic
+/// published schedule is preferred over a local astronomical approximation
+/// whenever the network is available (see [PrayerTimeService.calculateAsync]).
+enum PrayerSource { online, offline }
 
 enum PrayerCalculationMethod {
   muslimWorldLeague,
@@ -131,6 +139,102 @@ class PrayerTimeService {
       asr: times.asr.toLocal(),
       maghrib: times.maghrib.toLocal(),
       isha: times.isha.toLocal(),
+    );
+  }
+
+  // AlAdhan's numeric calculation-method codes (api.aladhan.com). Methods
+  // with no direct AlAdhan equivalent (Morocco) map to null, which skips the
+  // online fetch and goes straight to the local calculation.
+  static const _aladhanMethodCodes = {
+    PrayerCalculationMethod.muslimWorldLeague: 3,
+    PrayerCalculationMethod.egyptian: 5,
+    PrayerCalculationMethod.karachi: 1,
+    PrayerCalculationMethod.ummAlQura: 4,
+    PrayerCalculationMethod.dubai: 16,
+    PrayerCalculationMethod.qatar: 10,
+    PrayerCalculationMethod.kuwait: 9,
+    PrayerCalculationMethod.moonsightingCommittee: 15,
+    PrayerCalculationMethod.singapore: 11,
+    PrayerCalculationMethod.turkiye: 13,
+    PrayerCalculationMethod.tehran: 7,
+    PrayerCalculationMethod.northAmerica: 2,
+    PrayerCalculationMethod.russiaAndKazakhstan: 14,
+  };
+
+  /// Prefers an authentic published schedule (the AlAdhan API) over the
+  /// local astronomical approximation when [source] is online, silently
+  /// falling back to [calculate] if there's no network, the request times
+  /// out, the response doesn't parse, or the method has no AlAdhan
+  /// equivalent -- the user is never left without prayer times.
+  Future<DailyPrayerTimes> calculateAsync({
+    required double latitude,
+    required double longitude,
+    required DateTime date,
+    required PrayerCalculationMethod method,
+    required PrayerSource source,
+  }) async {
+    if (source == PrayerSource.online) {
+      final aladhanMethod = _aladhanMethodCodes[method];
+      if (aladhanMethod != null) {
+        try {
+          final online = await _fetchOnline(
+            latitude: latitude,
+            longitude: longitude,
+            date: date,
+            aladhanMethod: aladhanMethod,
+          ).timeout(const Duration(seconds: 8));
+          if (online != null) return online;
+        } catch (_) {
+          // Fall through to the local calculation below.
+        }
+      }
+    }
+    return calculate(
+      latitude: latitude,
+      longitude: longitude,
+      date: date,
+      method: method,
+    );
+  }
+
+  Future<DailyPrayerTimes?> _fetchOnline({
+    required double latitude,
+    required double longitude,
+    required DateTime date,
+    required int aladhanMethod,
+  }) async {
+    final dateStamp =
+        '${date.day.toString().padLeft(2, '0')}-${date.month.toString().padLeft(2, '0')}-${date.year}';
+    final uri = Uri.https('api.aladhan.com', '/v1/timings/$dateStamp', {
+      'latitude': '$latitude',
+      'longitude': '$longitude',
+      'method': '$aladhanMethod',
+    });
+    final response = await http.get(uri);
+    if (response.statusCode != 200) return null;
+    final body = jsonDecode(response.body) as Map<String, dynamic>;
+    final timings = body['data']?['timings'] as Map<String, dynamic>?;
+    if (timings == null) return null;
+
+    DateTime parseTime(String key) {
+      final raw = (timings[key] as String).split(' ').first; // strip "(TZ)"
+      final parts = raw.split(':');
+      return DateTime(
+        date.year,
+        date.month,
+        date.day,
+        int.parse(parts[0]),
+        int.parse(parts[1]),
+      );
+    }
+
+    return DailyPrayerTimes(
+      fajr: parseTime('Fajr'),
+      sunrise: parseTime('Sunrise'),
+      dhuhr: parseTime('Dhuhr'),
+      asr: parseTime('Asr'),
+      maghrib: parseTime('Maghrib'),
+      isha: parseTime('Isha'),
     );
   }
 }

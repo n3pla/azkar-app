@@ -194,4 +194,168 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get searchNoResultsMessage => 'Совпадений не найдено';
+
+  @override
+  String get navPrayerTimes => 'Время молитв';
+
+  @override
+  String get navStreak => 'Серия';
+
+  @override
+  String get categoriesTitle => 'Категории азкаров';
+
+  @override
+  String seeAllLabel(int count) {
+    return 'Все ($count)';
+  }
+
+  @override
+  String recitedCountLabel(int done, int total) {
+    return '$done / $total прочитано';
+  }
+
+  @override
+  String get nextPrayerEyebrow => 'СЛЕДУЮЩАЯ МОЛИТВА';
+
+  @override
+  String inDurationLabel(int hours, int minutes) {
+    return 'через $hours ч $minutes мин';
+  }
+
+  @override
+  String inMinutesLabel(int minutes) {
+    return 'через $minutes мин';
+  }
+
+  @override
+  String get openLabel => 'Открыть';
+
+  @override
+  String get passedLabel => 'Прошла';
+
+  @override
+  String get nextLabel => 'Далее';
+
+  @override
+  String get upcomingLabel => 'Позже';
+
+  @override
+  String streakRowLabel(int count) {
+    return 'Серия $count дней';
+  }
+
+  @override
+  String get streakKeepGoing => 'Не прерывай';
+
+  @override
+  String get streakCurrentLabel => 'Сейчас';
+
+  @override
+  String get streakBestLabel => 'Лучшая';
+
+  @override
+  String get streakCompletionLabel => 'Выполнено';
+
+  @override
+  String get streakFullLabel => 'Полностью';
+
+  @override
+  String get streakPartialLabel => 'Частично';
+
+  @override
+  String get streakMissedLabel => 'Пропуск';
+
+  @override
+  String get streakDaysLabel => 'дн.';
+
+  @override
+  String get settingsAppearanceHeader => 'Оформление';
+
+  @override
+  String get appearanceLight => 'Светлая';
+
+  @override
+  String get appearanceDark => 'Тёмная';
+
+  @override
+  String get settingsAccentHeader => 'Акцентный цвет';
+
+  @override
+  String get accentCustomHue => 'Свой оттенок';
+
+  @override
+  String get accentDerivedTokens => 'Производные цвета';
+
+  @override
+  String get settingsPrayerSourceHeader => 'Источник времени молитв';
+
+  @override
+  String get prayerSourceOnline => 'Онлайн';
+
+  @override
+  String get prayerSourceOffline => 'Офлайн';
+
+  @override
+  String get prayerSourceOnlineDescription =>
+      'Загружается из достоверного источника в интернете, совпадает с официальным расписанием.';
+
+  @override
+  String get prayerSourceOfflineDescription =>
+      'Рассчитывается на устройстве без сети. Может отличаться от официального времени на несколько минут.';
+
+  @override
+  String get settingsRemindersHeader => 'Напоминания';
+
+  @override
+  String get reminderMorningAzkar => 'Утренние азкары';
+
+  @override
+  String get reminderEveningAzkar => 'Вечерние азкары';
+
+  @override
+  String get reminderPrayerTimes => 'Время молитв';
+
+  @override
+  String get qiblaFinderEyebrow => 'ПОИСК КИБЛЫ';
+
+  @override
+  String get qiblaCalibratedLabel => 'КАЛИБРОВАНО';
+
+  @override
+  String get qiblaFacingLabel => 'Вы обращены к кибле';
+
+  @override
+  String qiblaTurnLeftLabel(int degrees) {
+    return 'Поверни на $degrees° влево';
+  }
+
+  @override
+  String qiblaTurnRightLabel(int degrees) {
+    return 'Поверни на $degrees° вправо';
+  }
+
+  @override
+  String get qiblaHeadingLabel => 'Курс';
+
+  @override
+  String get qiblaDistanceLabel => 'До Мекки';
+
+  @override
+  String qiblaDistanceKm(int km) {
+    return '$km км';
+  }
+
+  @override
+  String get qiblaShortLabel => 'Кибла';
+
+  @override
+  String get tasbihTargetLabel => 'Цель';
+
+  @override
+  String get tasbihTapToCount => 'нажми для счёта';
+
+  @override
+  String prayerTimesSubtitle(String city, String time) {
+    return '$city · $time';
+  }
 }

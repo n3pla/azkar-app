@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'controllers/favorites_controller.dart';
 import 'controllers/locale_controller.dart';
 import 'controllers/prayer_settings_controller.dart';
+import 'controllers/streak_controller.dart';
 import 'controllers/telegram_controller.dart';
 import 'controllers/theme_controller.dart';
 import 'data/azkar_repository.dart';
@@ -25,41 +26,29 @@ class AzkarApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => LocaleController()..load()),
         ChangeNotifierProvider(create: (_) => FavoritesController()..load()),
         ChangeNotifierProvider(create: (_) => PrayerSettingsController()..load()),
+        ChangeNotifierProvider(create: (_) => StreakController()..load()),
         ChangeNotifierProvider(create: (_) => AudioService()),
         ChangeNotifierProvider(create: (_) => TelegramController()..init()),
         Provider(create: (_) => AzkarRepository()),
       ],
-      child: Consumer3<ThemeController, LocaleController, TelegramController>(
-        builder: (context, themeController, localeController, telegramController, _) {
-          final selectedSkin = themeController.selectedSkin;
-          final inTelegram = telegramController.isInTelegram;
-
-          final ThemeData effectiveTheme;
-          final Brightness effectiveBrightness;
-          if (selectedSkin != null) {
-            // The user has explicitly picked a skin -- that wins over
-            // Telegram's own theme from here on, for this session and future
-            // ones, until they pick a different skin.
-            effectiveTheme = AppTheme.forSkin(selectedSkin);
-            effectiveBrightness = selectedSkin.brightness;
-          } else if (inTelegram) {
-            effectiveTheme = AppTheme.fromTelegram(
-              telegramController.themeParams,
-              telegramController.brightness,
-            );
-            effectiveBrightness = telegramController.brightness;
-          } else {
-            effectiveTheme = AppTheme.stone;
-            effectiveBrightness = Brightness.light;
-          }
+      child: Consumer2<ThemeController, LocaleController>(
+        builder: (context, themeController, localeController, _) {
+          // Telegram Mini-App theming no longer drives app colors -- the
+          // accent-derived engine is the only theme source now, always
+          // starting dark with the Ice accent until the user changes it.
+          final fontFamily = localeController.locale.languageCode == 'ar'
+              ? 'Amiri'
+              : 'Manrope';
+          final effectiveTheme = AppTheme.build(
+            themeController.tokens,
+            fontFamily: fontFamily,
+          );
 
           return MaterialApp(
             title: 'Azkar & Dhikr',
             theme: effectiveTheme,
             darkTheme: effectiveTheme,
-            themeMode: effectiveBrightness == Brightness.dark
-                ? ThemeMode.dark
-                : ThemeMode.light,
+            themeMode: ThemeMode.dark,
             locale: localeController.locale,
             localizationsDelegates: const [
               AppLocalizations.delegate,
@@ -68,7 +57,9 @@ class AzkarApp extends StatelessWidget {
               GlobalCupertinoLocalizations.delegate,
             ],
             supportedLocales: AppLocalizations.supportedLocales,
-            navigatorObservers: [telegramController.navigatorObserver],
+            navigatorObservers: [
+              context.read<TelegramController>().navigatorObserver,
+            ],
             builder: (context, child) =>
                 SkinTransitionOverlay(child: child!),
             home: const GreetingScreen(),

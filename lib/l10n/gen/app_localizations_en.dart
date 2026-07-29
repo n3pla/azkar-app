@@ -192,4 +192,168 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchNoResultsMessage => 'No matching azkar found';
+
+  @override
+  String get navPrayerTimes => 'Prayer Times';
+
+  @override
+  String get navStreak => 'Streak';
+
+  @override
+  String get categoriesTitle => 'Azkar Categories';
+
+  @override
+  String seeAllLabel(int count) {
+    return 'See all $count';
+  }
+
+  @override
+  String recitedCountLabel(int done, int total) {
+    return '$done / $total recited';
+  }
+
+  @override
+  String get nextPrayerEyebrow => 'NEXT PRAYER';
+
+  @override
+  String inDurationLabel(int hours, int minutes) {
+    return 'in $hours hr $minutes min';
+  }
+
+  @override
+  String inMinutesLabel(int minutes) {
+    return 'in $minutes min';
+  }
+
+  @override
+  String get openLabel => 'Open';
+
+  @override
+  String get passedLabel => 'Passed';
+
+  @override
+  String get nextLabel => 'Next';
+
+  @override
+  String get upcomingLabel => 'Upcoming';
+
+  @override
+  String streakRowLabel(int count) {
+    return '$count-day streak';
+  }
+
+  @override
+  String get streakKeepGoing => 'Keep it going';
+
+  @override
+  String get streakCurrentLabel => 'Current';
+
+  @override
+  String get streakBestLabel => 'Best';
+
+  @override
+  String get streakCompletionLabel => 'Completion';
+
+  @override
+  String get streakFullLabel => 'Full';
+
+  @override
+  String get streakPartialLabel => 'Partial';
+
+  @override
+  String get streakMissedLabel => 'Missed';
+
+  @override
+  String get streakDaysLabel => 'days';
+
+  @override
+  String get settingsAppearanceHeader => 'Appearance';
+
+  @override
+  String get appearanceLight => 'Light';
+
+  @override
+  String get appearanceDark => 'Dark';
+
+  @override
+  String get settingsAccentHeader => 'Accent colour';
+
+  @override
+  String get accentCustomHue => 'Custom hue';
+
+  @override
+  String get accentDerivedTokens => 'Derived tokens';
+
+  @override
+  String get settingsPrayerSourceHeader => 'Prayer time source';
+
+  @override
+  String get prayerSourceOnline => 'Online';
+
+  @override
+  String get prayerSourceOffline => 'Offline';
+
+  @override
+  String get prayerSourceOnlineDescription =>
+      'Fetched from an authentic internet source, matching official published schedules.';
+
+  @override
+  String get prayerSourceOfflineDescription =>
+      'Calculated on-device with no network access. May be a few minutes off official times.';
+
+  @override
+  String get settingsRemindersHeader => 'Reminders';
+
+  @override
+  String get reminderMorningAzkar => 'Morning azkar';
+
+  @override
+  String get reminderEveningAzkar => 'Evening azkar';
+
+  @override
+  String get reminderPrayerTimes => 'Prayer times';
+
+  @override
+  String get qiblaFinderEyebrow => 'QIBLA FINDER';
+
+  @override
+  String get qiblaCalibratedLabel => 'CALIBRATED';
+
+  @override
+  String get qiblaFacingLabel => 'Facing the Qibla';
+
+  @override
+  String qiblaTurnLeftLabel(int degrees) {
+    return 'Turn $degrees° left';
+  }
+
+  @override
+  String qiblaTurnRightLabel(int degrees) {
+    return 'Turn $degrees° right';
+  }
+
+  @override
+  String get qiblaHeadingLabel => 'Heading';
+
+  @override
+  String get qiblaDistanceLabel => 'To Mecca';
+
+  @override
+  String qiblaDistanceKm(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get qiblaShortLabel => 'Qibla';
+
+  @override
+  String get tasbihTargetLabel => 'Target';
+
+  @override
+  String get tasbihTapToCount => 'tap to count';
+
+  @override
+  String prayerTimesSubtitle(String city, String time) {
+    return '$city · $time';
+  }
 }

@@ -3,9 +3,11 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../controllers/favorites_controller.dart';
+import '../controllers/streak_controller.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../models/azkar.dart';
 import '../services/audio_service.dart';
+import 'glow_card.dart';
 
 /// A single dhikr card: tap-to-decrement repeat counter, optional audio
 /// playback, favorite toggle, and expandable hadith/virtue/reference details.
@@ -13,8 +15,21 @@ import '../services/audio_service.dart';
 /// dhikr drawn from arbitrary categories, not just one fixed list.
 class DhikrTile extends StatefulWidget {
   final Dhikr dhikr;
+  /// 1-based position and category size, for the "01 / 03" index label.
+  /// Null in contexts (Favorites, Search) with no single owning category.
+  final int? index;
+  final int? total;
+  /// Called once when this dhikr's reps first reach zero -- lets a parent
+  /// screen track category-wide completion for the Streak feature.
+  final VoidCallback? onCompleted;
 
-  const DhikrTile({super.key, required this.dhikr});
+  const DhikrTile({
+    super.key,
+    required this.dhikr,
+    this.index,
+    this.total,
+    this.onCompleted,
+  });
 
   @override
   State<DhikrTile> createState() => _DhikrTileState();
@@ -43,6 +58,8 @@ class _DhikrTileState extends State<DhikrTile> {
     if (_remaining <= 0) return;
     HapticFeedback.lightImpact();
     setState(() => _remaining--);
+    context.read<StreakController>().markTouched();
+    if (_remaining == 0) widget.onCompleted?.call();
   }
 
   void _toggleExpanded() => setState(() => _expanded = !_expanded);
@@ -65,34 +82,40 @@ class _DhikrTileState extends State<DhikrTile> {
         virtueText != null ||
         sourceCitationText != null;
 
-    return Card(
-      child: InkWell(
-        onTap: _tap,
-        borderRadius: BorderRadius.circular(12),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
+    final t = appTokensOf(context);
+
+    return AnimatedOpacity(
+      duration: const Duration(milliseconds: 200),
+      opacity: done ? 0.55 : 1,
+      child: GlowCard(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
               Row(
                 children: [
+                  if (widget.index != null && widget.total != null)
+                    Text(
+                      '${widget.index!.toString().padLeft(2, '0')} / ${widget.total!.toString().padLeft(2, '0')}',
+                      style: TextStyle(fontSize: 10, color: t.muted),
+                    ),
+                  const Spacer(),
                   if (dhikr.audioUrl != null)
                     IconButton(
                       icon: Icon(
                         isPlaying ? Icons.pause_circle : Icons.play_circle,
                       ),
-                      color: Theme.of(context).colorScheme.primary,
+                      color: t.acc,
                       onPressed: () => context.read<AudioService>().toggle(
                         dhikr.id,
                         dhikr.audioUrl!,
                       ),
                     ),
-                  const Spacer(),
                   IconButton(
                     icon: Icon(
                       isFavorite ? Icons.favorite : Icons.favorite_border,
                     ),
-                    color: isFavorite ? Colors.red : null,
+                    color: isFavorite ? t.acc : t.muted,
                     onPressed: () =>
                         context.read<FavoritesController>().toggle(dhikr.id),
                   ),
@@ -104,16 +127,18 @@ class _DhikrTileState extends State<DhikrTile> {
                 textDirection: TextDirection.rtl,
                 style: const TextStyle(
                   fontFamily: 'Amiri',
-                  fontSize: 24,
-                  height: 1.8,
+                  fontSize: 21,
+                  height: 2.05,
                 ),
               ),
               const SizedBox(height: 8),
               Text(
                 dhikr.transliteration,
+                textDirection: TextDirection.ltr,
                 style: TextStyle(
+                  fontSize: 11.5,
                   fontStyle: FontStyle.italic,
-                  color: Theme.of(context).colorScheme.secondary,
+                  color: t.acc,
                 ),
               ),
               // Skip the translation line in Arabic: the dhikr above
@@ -121,23 +146,33 @@ class _DhikrTileState extends State<DhikrTile> {
               // of it back into Arabic would just be a redundant paraphrase.
               if (langCode != 'ar') ...[
                 const SizedBox(height: 4),
-                Text(dhikr.translationFor(langCode)),
+                Text(
+                  dhikr.translationFor(langCode),
+                  style: TextStyle(fontSize: 12.5, color: t.muted),
+                ),
               ],
-              const SizedBox(height: 12),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Icon(
-                    done ? Icons.check_circle : Icons.touch_app,
-                    color: done ? Colors.green : null,
-                    size: 20,
+              const SizedBox(height: 14),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: done ? null : _tap,
+                  style: OutlinedButton.styleFrom(
+                    backgroundColor: done ? null : t.acc.withValues(alpha: 0.16),
+                    side: BorderSide(color: done ? t.div : t.acc),
+                    shape: const RoundedRectangleBorder(),
+                    padding: const EdgeInsets.symmetric(vertical: 13),
+                    shadowColor: done ? null : t.glow,
+                    elevation: done ? 0 : 6,
                   ),
-                  const SizedBox(width: 6),
-                  Text(
+                  child: Text(
                     done ? l10n.doneLabel : l10n.itemsLeftLabel(_remaining),
-                    style: const TextStyle(fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w700,
+                      color: done ? t.muted : t.acc,
+                    ),
                   ),
-                ],
+                ),
               ),
               if (hasDetails) ...[
                 Align(
@@ -191,7 +226,8 @@ class _DhikrTileState extends State<DhikrTile> {
             ],
           ),
         ),
-      ),
-    );
+      );
   }
 }
+
+
