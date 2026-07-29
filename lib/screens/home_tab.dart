@@ -75,20 +75,29 @@ class _HomeTabState extends State<HomeTab> {
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
-            ...categories.map(
-              (category) => Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: CategoryCard(
-                  categoryId: category.id,
-                  title: categoryDisplayTitle(l10n, category.id),
-                  subtitle: l10n.azkarCountLabel(category.items.length),
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => AzkarListScreen(category: category),
+            GridView.count(
+              crossAxisCount: 2,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              crossAxisSpacing: 12,
+              mainAxisSpacing: 12,
+              // Matches CategoryCard's own AspectRatio (card_frame.png's
+              // 408x491 proportions), so the arch frame overlay lines up.
+              childAspectRatio: 408 / 491,
+              children: categories
+                  .map(
+                    (category) => CategoryCard(
+                      categoryId: category.id,
+                      title: categoryDisplayTitle(l10n, category.id),
+                      subtitle: l10n.azkarCountLabel(category.items.length),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => AzkarListScreen(category: category),
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-              ),
+                  )
+                  .toList(),
             ),
           ],
         );

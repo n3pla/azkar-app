@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../l10n/gen/app_localizations.dart';
+import '../widgets/header_plate.dart';
 import 'favorites_screen.dart';
 import 'home_tab.dart';
 import 'search_screen.dart';
@@ -46,7 +47,7 @@ class _HomeShellState extends State<HomeShell> {
     ];
 
     return Scaffold(
-      appBar: AppBar(title: Text(titles[_selectedIndex])),
+      appBar: AppBar(title: HeaderPlate(title: titles[_selectedIndex])),
       body: SafeArea(child: IndexedStack(index: _selectedIndex, children: tabs)),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,

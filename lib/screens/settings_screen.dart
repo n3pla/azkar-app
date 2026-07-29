@@ -49,9 +49,7 @@ class SettingsScreen extends StatelessWidget {
     AppSkin.dark => l10n.themeSkinDark,
   };
 
-  void _selectSkin(BuildContext tileContext, AppSkin skin) {
-    final box = tileContext.findRenderObject() as RenderBox;
-    final origin = box.localToGlobal(box.size.center(Offset.zero));
+  void _selectSkin(BuildContext tileContext, AppSkin skin, Offset origin) {
     final themeController = tileContext.read<ThemeController>();
     SkinTransitionOverlay.of(tileContext).reveal(
       origin: origin,
@@ -80,16 +78,29 @@ class SettingsScreen extends StatelessWidget {
         ),
         for (final entry in _skins)
           Builder(
-            builder: (tileContext) => ListTile(
-              title: Text(_skinLabel(l10n, entry.skin)),
-              trailing: currentSkin == entry.skin
-                  ? Icon(
-                      Icons.check_circle,
-                      color: Theme.of(tileContext).colorScheme.primary,
-                    )
-                  : null,
-              onTap: () => _selectSkin(tileContext, entry.skin),
-            ),
+            builder: (tileContext) {
+              // Since these rows span the full screen width, the row's own
+              // geometric center (the previous approach) could land far from
+              // wherever was actually tapped. Listener observes the raw
+              // pointer-down position without stealing the gesture from
+              // ListTile's own InkWell, so the tap still shows its normal
+              // ripple/highlight feedback.
+              var tapPosition = Offset.zero;
+              return Listener(
+                onPointerDown: (event) => tapPosition = event.position,
+                child: ListTile(
+                  title: Text(_skinLabel(l10n, entry.skin)),
+                  trailing: currentSkin == entry.skin
+                      ? Icon(
+                          Icons.check_circle,
+                          color: Theme.of(tileContext).colorScheme.primary,
+                        )
+                      : null,
+                  onTap: () =>
+                      _selectSkin(tileContext, entry.skin, tapPosition),
+                ),
+              );
+            },
           ),
         const Divider(height: 24),
         Padding(
