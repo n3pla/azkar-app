@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:azkar_app/controllers/favorites_controller.dart';
+import 'package:azkar_app/controllers/theme_controller.dart';
 import 'package:azkar_app/data/azkar_repository.dart';
 import 'package:azkar_app/l10n/gen/app_localizations.dart';
 import 'package:azkar_app/screens/favorites_screen.dart';
@@ -34,6 +35,11 @@ Future<void> _pumpScreen(
 
   final repository = AzkarRepository();
   final favoritesController = FavoritesController();
+  // Not calling .load() here: it starts a real Timer.periodic, which is
+  // exactly the kind of cross-test leak this file's isolate split (see the
+  // comment above) exists to avoid. The default (unloaded) controller state
+  // is all DhikrTile needs for its sky-accent lookup.
+  final themeController = ThemeController();
   await tester.runAsync(() async {
     await repository.loadCategories();
     await favoritesController.load();
@@ -46,6 +52,7 @@ Future<void> _pumpScreen(
         ChangeNotifierProvider<FavoritesController>.value(
           value: favoritesController,
         ),
+        ChangeNotifierProvider<ThemeController>.value(value: themeController),
         ChangeNotifierProvider(create: (_) => AudioService()),
       ],
       child: MaterialApp(
@@ -106,7 +113,7 @@ void main() {
     await _pumpScreen(tester, const SearchScreen());
 
     await tester.enterText(find.byType(TextField), 'Allah');
-    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
 
     expect(find.byIcon(Icons.favorite_border), findsWidgets);
     await tester.tap(find.byIcon(Icons.favorite_border).first);

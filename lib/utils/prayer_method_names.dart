@@ -18,5 +18,5 @@ String prayerMethodName(PrayerCalculationMethod method) => switch (method) {
   PrayerCalculationMethod.tehran => 'Institute of Geophysics, Tehran',
   PrayerCalculationMethod.northAmerica => 'ISNA (North America)',
   PrayerCalculationMethod.morocco => 'Morocco',
-  PrayerCalculationMethod.russiaAndKazakhstan => 'Russia / Kazakhstan (DUM)',
+  PrayerCalculationMethod.kazakhstanMuftyat => 'Kazakhstan (muftyat.kz)',
 };

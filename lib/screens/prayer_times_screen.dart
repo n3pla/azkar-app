@@ -7,6 +7,7 @@ import '../services/location_service.dart';
 import '../services/prayer_time_service.dart';
 import '../utils/prayer_method_names.dart';
 import '../widgets/glow_card.dart';
+import '../widgets/live_sky_background.dart';
 import 'manual_location_screen.dart';
 
 String _prayerLabel(AppLocalizations l10n, String key) => switch (key) {
@@ -49,6 +50,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
       date: DateTime.now(),
       method: settings.method,
       source: settings.source,
+      madhab: settings.madhab,
     );
   }
 
@@ -66,8 +68,17 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
     final method = context.watch<PrayerSettingsController>().method;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.navPrayerTimes)),
-      body: FutureBuilder<DailyPrayerTimes>(
+      backgroundColor: Colors.transparent,
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        title: Text(l10n.navPrayerTimes),
+      ),
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          const LiveSkyBackground(),
+          FutureBuilder<DailyPrayerTimes>(
         future: _future,
         builder: (context, snapshot) {
           if (snapshot.connectionState != ConnectionState.done) {
@@ -167,6 +178,7 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
                               child: Opacity(
                                 opacity: isPast && !isNext ? 0.5 : 1,
                                 child: GlowCard(
+                                  glass: true,
                                   active: isNext,
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 13,
@@ -223,6 +235,8 @@ class _PrayerTimesScreenState extends State<PrayerTimesScreen> {
             ],
           );
         },
+          ),
+        ],
       ),
     );
   }

@@ -1,0 +1,395 @@
+{
+ "version": 1,
+ "books": [
+  {
+   "slug": "bukhari",
+   "nameEn": "Bukhari",
+   "nameAr": "صحيح البخاري",
+   "authorEn": "Imam Bukhari",
+   "hadithCount": 8934,
+   "chapterCount": 99,
+   "bytes": 9775772,
+   "sha": "99e5b71f1d71b2ccb4e33e7d0e26929b32f449886049cd0276c562d3809f8f4d"
+  },
+  {
+   "slug": "muslim",
+   "nameEn": "Muslim",
+   "nameAr": "صحيح مسلم",
+   "authorEn": "Imam Muslim",
+   "hadithCount": 7596,
+   "chapterCount": 58,
+   "bytes": 4155984,
+   "sha": "4e79f7ca2c4b3abee92eb3198646503b448d159606e37e3f2e1c9546395a5593"
+  },
+  {
+   "slug": "abu-dawud",
+   "nameEn": "Abu Dawud",
+   "nameAr": "سنن ابي داود",
+   "authorEn": "Imam Abu Dawood",
+   "hadithCount": 5278,
+   "chapterCount": 52,
+   "bytes": 3464998,
+   "sha": "fe7c4028a1635d84161b8b77bfabaeebb8d7e062596238ae7a6ea198461da7b8"
+  },
+  {
+   "slug": "ibn-majah",
+   "nameEn": "Ibn Majah",
+   "nameAr": "سنن ابن ماجه",
+   "authorEn": "Imam Ibn Majah",
+   "hadithCount": 4470,
+   "chapterCount": 41,
+   "bytes": 2816131,
+   "sha": "a4dd42d2538f64fef5318e5e2ba6e2b8a4365f2899be6ec5d1242a5faa606be5"
+  },
+  {
+   "slug": "nasai",
+   "nameEn": "Nasai",
+   "nameAr": "سنن نسائي",
+   "authorEn": "Imam An-Nasa'i",
+   "hadithCount": 5778,
+   "chapterCount": 57,
+   "bytes": 3445967,
+   "sha": "18fac8ebd7077a9ac70f7e91ea894b9b0752840b78a772739b876457d2464f88"
+  },
+  {
+   "slug": "tirmidhi",
+   "nameEn": "Tirmidhi",
+   "nameAr": "سنن ترمذي",
+   "authorEn": "Imam Tirmidhi",
+   "hadithCount": 4444,
+   "chapterCount": 51,
+   "bytes": 2901006,
+   "sha": "72f8eef73ebd3173476d69834b00db361c2f8636dadc136ad06443e3af3b83ae"
+  },
+  {
+   "slug": "muwatta-qasim",
+   "nameEn": "Muwatta Malik (Qasim)",
+   "nameAr": "موطا امام مالك رواية ابن القاسم",
+   "authorEn": "Imam Malik bin Anas",
+   "hadithCount": 657,
+   "chapterCount": 60,
+   "bytes": 530382,
+   "sha": "74ddc84d4550f5c6fb10cc2d3a45159f33948fb9096c6b9aec25557c35339a3e"
+  },
+  {
+   "slug": "sahifah-hammam",
+   "nameEn": "Sahifah Hammam",
+   "nameAr": "صحيفه همام بن منبه",
+   "authorEn": "Hammam ibn Munabbih",
+   "hadithCount": 139,
+   "chapterCount": 1,
+   "bytes": 150089,
+   "sha": "1616f979174efe3e2d9b987110974165cc151e31636dd10c90e4be91d716010d"
+  },
+  {
+   "slug": "shamail-tirmidhi",
+   "nameEn": "Shamail Tirmidhi",
+   "nameAr": "شمائل ترمذي",
+   "authorEn": "Imam al-Tirmidhi",
+   "hadithCount": 418,
+   "chapterCount": 55,
+   "bytes": 210965,
+   "sha": "0fea1774ddb08f0be2b637d9d5e5a8dd64f91a2efb301760172b47abbe18e31a"
+  },
+  {
+   "slug": "silsilah-sahihah",
+   "nameEn": "Silsilah Sahihah",
+   "nameAr": "سلسله احاديث صحيحه",
+   "authorEn": "Muhammad Nasiruddin al-Albani",
+   "hadithCount": 4518,
+   "chapterCount": 30,
+   "bytes": 1206511,
+   "sha": "0386995c8e0972798b6fde251578d21e89c32c99953b0d9af9f0914241ac5092"
+  },
+  {
+   "slug": "majmua-daeef",
+   "nameEn": "Da'if Ahadith",
+   "nameAr": "مجموعه ضعيف احاديث",
+   "authorEn": "Muhammad Nasiruddin al-Albani",
+   "hadithCount": 1500,
+   "chapterCount": 5,
+   "bytes": 313575,
+   "sha": "8625d4e4ed45c89e79d61601a1a60eacfe43be52508d5d0a4622199543975f9b"
+  },
+  {
+   "slug": "mukhtasar-sahih-bukhari",
+   "nameEn": "Mukhtasar Bukhari",
+   "nameAr": "مختصر صحيح بخاري",
+   "authorEn": "Imam Bukhari",
+   "hadithCount": 2233,
+   "chapterCount": 139,
+   "bytes": 526354,
+   "sha": "a2f128abed0c0eef8257c4527b45755710ea13e964ba865a3a6c3d7cf62e7416"
+  },
+  {
+   "slug": "mukhtasar-sahih-muslim",
+   "nameEn": "Mukhtasar Muslim",
+   "nameAr": "مختصر صحيح مسلم",
+   "authorEn": "Imam Muslim",
+   "hadithCount": 2200,
+   "chapterCount": 75,
+   "bytes": 627481,
+   "sha": "0cb3ee2def0ec2c42cf46403f2c6e00c45026ce008d468668f334883d1d258b6"
+  },
+  {
+   "slug": "bulugh-al-maram",
+   "nameEn": "Bulugh al-Maram",
+   "nameAr": "بلوغ المرام",
+   "authorEn": "Ibn Hajar al-Asqalani",
+   "hadithCount": 1356,
+   "chapterCount": 16,
+   "bytes": 1171303,
+   "sha": "33c2e24c85c16e23c01cdf081445bdb8c53406d2bc53524f16b64f25289a5c06"
+  },
+  {
+   "slug": "musnad-abdur-rehman-bin-awf",
+   "nameEn": "Musnad Abdur Rahman",
+   "nameAr": "مسند عبدالرحمن بن عوف",
+   "authorEn": "Abdur Rahman bin Awf (RA)",
+   "hadithCount": 53,
+   "chapterCount": 1,
+   "bytes": 28711,
+   "sha": "fdb5a811db89570aab9597ff28ab5ec4280390c77f19d5b0522868c09f4d4b18"
+  },
+  {
+   "slug": "musnad-ishaq-bin-rahwiya",
+   "nameEn": "Musnad Ishaq",
+   "nameAr": "مسند اسحاق بن راهويه",
+   "authorEn": "Imam Ishaq bin Ibrahim bin Rahwiya",
+   "hadithCount": 982,
+   "chapterCount": 39,
+   "bytes": 669391,
+   "sha": "3cb897dc44ccea0bf1539a4191d24ea2e43c60771523fee2ff4bd070b988bd95"
+  },
+  {
+   "slug": "al-adab-al-mufrad",
+   "nameEn": "Adab al-Mufrad",
+   "nameAr": "الادب المفرد",
+   "authorEn": "Imam al-Bukhari",
+   "hadithCount": 1329,
+   "chapterCount": 57,
+   "bytes": 941548,
+   "sha": "e3fc9b0910af3d503e76aaa05ce193b528941df8e6124c2163b3a5c5989f1a89"
+  },
+  {
+   "slug": "sunan-ad-darimi",
+   "nameEn": "Darimi",
+   "nameAr": "سنن دارمي",
+   "authorEn": "Imam Abdullah bin Abdur Rahman ad-Darimi",
+   "hadithCount": 3535,
+   "chapterCount": 25,
+   "bytes": 1482476,
+   "sha": "e475c6366f0a45c73e82be122faece39c907800afffd935505b751c7c1d04ad5"
+  },
+  {
+   "slug": "hisnul-muslim",
+   "nameEn": "Hisnul Muslim",
+   "nameAr": "مختصر حصن المسلم",
+   "authorEn": "Shaykh Saeed bin Ali bin Wahf",
+   "hadithCount": 280,
+   "chapterCount": 1,
+   "bytes": 77609,
+   "sha": "cf1870beb70840190b8800f25938295c7a52d81da1f07e323c11681353237c35"
+  },
+  {
+   "slug": "mujam-al-saghir",
+   "nameEn": "Mu'jam al-Saghir",
+   "nameAr": "معجم صغير للطبراني",
+   "authorEn": "Imam al-Tabarani",
+   "hadithCount": 1204,
+   "chapterCount": 48,
+   "bytes": 686252,
+   "sha": "bc95a1f17a0bfc993e5951d1ff1e43ac399215ef9d421850048989070edbc9c4"
+  },
+  {
+   "slug": "musnad-abdullah-bin-umar",
+   "nameEn": "Musnad Ibn Umar",
+   "nameAr": "مسند عبدالله بن عمر",
+   "authorEn": "Abdullah bin Umar (RA)",
+   "hadithCount": 97,
+   "chapterCount": 1,
+   "bytes": 39296,
+   "sha": "6246b1239795db5295065236611a257f7e14c6b26a30917b33e2bdd5b9446e1e"
+  },
+  {
+   "slug": "sahih-al-adab-al-mufrad",
+   "nameEn": "Sahih Adab al-Mufrad",
+   "nameAr": "صحيح الادب المفرد",
+   "authorEn": "Muhammad Nasir al-Din al-Albani",
+   "hadithCount": 1022,
+   "chapterCount": 4,
+   "bytes": 332497,
+   "sha": "19246119d6bae4f11da5b1b0d92525f2b824df9cf15b689dc742d3399443fd3c"
+  },
+  {
+   "slug": "mishkat-al-masabih",
+   "nameEn": "Mishkat al-Masabih",
+   "nameAr": "مشكوة المصابيح",
+   "authorEn": "Imam al-Tibrizi",
+   "hadithCount": 6296,
+   "chapterCount": 31,
+   "bytes": 2904828,
+   "sha": "81bbf8e246c3cfceff75e1dbf26f1752f33d04cba27690460bbfd7add8144751"
+  },
+  {
+   "slug": "musnad-ahmad",
+   "nameEn": "Musnad Ahmad",
+   "nameAr": "مسند احمد",
+   "authorEn": "Imam Ahmad bin Hanbal",
+   "hadithCount": 27876,
+   "chapterCount": 16,
+   "bytes": 10028194,
+   "sha": "e131cd96bb34d60b965ce24c9bd7f779016a26640eefb2267375ece9e4ebd404"
+  },
+  {
+   "slug": "musnad-al-humaydi",
+   "nameEn": "Musnad Humaydi",
+   "nameAr": "مسند الحميدي",
+   "authorEn": "Imam Abdullah bin al-Zubayr al-Humaydi",
+   "hadithCount": 1352,
+   "chapterCount": 187,
+   "bytes": 967834,
+   "sha": "161c1b86bbe51ab0d58d2ba929200668833f6aa2d790306e22444f997bb13904"
+  },
+  {
+   "slug": "muwatta-yahya",
+   "nameEn": "Muwatta Malik (Yahya)",
+   "nameAr": "موطا امام مالك رواية يحييٰ",
+   "authorEn": "Imam Malik bin Anas",
+   "hadithCount": 2839,
+   "chapterCount": 46,
+   "bytes": 1163235,
+   "sha": "33b124053a803ca02ea7e1512b62f56e11685339fea08d09139c89ebdb024529"
+  },
+  {
+   "slug": "musnad-abdullah-bin-mubarak",
+   "nameEn": "Musnad Ibn Mubarak",
+   "nameAr": "مسند عبدالله بن مبارك",
+   "authorEn": "Imam Abdullah bin al-Mubarak",
+   "hadithCount": 289,
+   "chapterCount": 1,
+   "bytes": 164883,
+   "sha": "9f7fa4d00985617bceca555ce001a9824975d78ead32ba76d420abb116f2cd60"
+  },
+  {
+   "slug": "musnad-al-shihab",
+   "nameEn": "Musnad Shihab",
+   "nameAr": "مسند الشهاب",
+   "authorEn": "Imam al-Quda'i",
+   "hadithCount": 1499,
+   "chapterCount": 8,
+   "bytes": 562189,
+   "sha": "d7711d53675accbc2319190795d8aab60b825bea7c0306ebeaff75122cf8b974"
+  },
+  {
+   "slug": "musnad-umar-bin-abdul-aziz",
+   "nameEn": "Musnad Umar Abdul Aziz",
+   "nameAr": "مسند عمر بن عبد العزيز",
+   "authorEn": "Umar bin Abdul Aziz",
+   "hadithCount": 97,
+   "chapterCount": 34,
+   "bytes": 55498,
+   "sha": "111b4b34cb13ee724a15086b5c167451a9d97af240604b78bc294e6890a73948"
+  },
+  {
+   "slug": "sahih-ibn-khuzaymah",
+   "nameEn": "Ibn Khuzaymah",
+   "nameAr": "صحيح ابن خزيمه",
+   "authorEn": "Imam Muhammad bin Ishaq Ibn Khuzaymah",
+   "hadithCount": 3599,
+   "chapterCount": 80,
+   "bytes": 1813830,
+   "sha": "b40beae74e0a23733d22a5ac3ab953e9207dc0977844663d3e97b4ce4fc356bc"
+  },
+  {
+   "slug": "al-lulu-wal-marjan",
+   "nameEn": "Lu'lu' wal-Marjan",
+   "nameAr": "اللؤلؤ والمرجان",
+   "authorEn": "Al-Shaykh Fuad Abdul Baqi",
+   "hadithCount": 1904,
+   "chapterCount": 55,
+   "bytes": 927581,
+   "sha": "c8eb43a5e7a510103fe41becc868881b3a7447d8112a6ccc6a926a874d13b6a0"
+  },
+  {
+   "slug": "al-muntaqa-ibn-al-jarud",
+   "nameEn": "Muntaqa Ibn Jarud",
+   "nameAr": "المنتقى ابن الجارود",
+   "authorEn": "Imam Ibn al-Jarud",
+   "hadithCount": 1115,
+   "chapterCount": 9,
+   "bytes": 490521,
+   "sha": "08c218ab98b6bfb79b46954905f589088aacd2aa976f6e11126686e8c4b58f53"
+  },
+  {
+   "slug": "musannaf-ibn-abi-shaybah",
+   "nameEn": "Musannaf Ibn Abi Shaybah",
+   "nameAr": "مصنف ابن ابي شيبه",
+   "authorEn": "Abu Bakr Ibn Abi Shaybah",
+   "hadithCount": 40758,
+   "chapterCount": 45,
+   "bytes": 8033741,
+   "sha": "307637aaab447d92009c490ccffc049e5ff53c3a0420cad657be849297c8fbce"
+  },
+  {
+   "slug": "sunan-al-daraqutni",
+   "nameEn": "Daraqutni",
+   "nameAr": "سنن الدارقطني",
+   "authorEn": "Imam Ali ibn Umar al-Daraqutni",
+   "hadithCount": 4859,
+   "chapterCount": 29,
+   "bytes": 1875698,
+   "sha": "ceeba5c9add71e50a81ad64eb745cc96ebd0e9588c39e4ece288401ac487dabd"
+  },
+  {
+   "slug": "al-fath-al-rabbani",
+   "nameEn": "Fath al-Rabbani",
+   "nameAr": "الفتح الربانی",
+   "authorEn": "Ahmad al-Banna al-Sa'ati",
+   "hadithCount": 13530,
+   "chapterCount": 154,
+   "bytes": 6082052,
+   "sha": "826c44d7f951c100e9378b4a4fa51b55dcf3a632aa3ac0ed3bb590b67547e736"
+  },
+  {
+   "slug": "sunan-saeed-bin-mansur",
+   "nameEn": "Sunan Sa'id",
+   "nameAr": "سنن سعید بن منصور",
+   "authorEn": "Imam Sa'id bin Mansur",
+   "hadithCount": 4173,
+   "chapterCount": 6,
+   "bytes": 1283743,
+   "sha": "7f2ac7a133cf8074d3e419275d1ec63e9940ff8bc288c705c056c7b01a5e0fb6"
+  },
+  {
+   "slug": "sahih-ibn-hibban",
+   "nameEn": "Ibn Hibban",
+   "nameAr": "صحیح ابن حبان",
+   "authorEn": "Imam Muhammad bin Hibban al-Busti",
+   "hadithCount": 7491,
+   "chapterCount": 60,
+   "bytes": 4636631,
+   "sha": "e9647c0dbdb3d44b6c2a40d51b5667ba21c70ac36809914b0fca5f4261cda35d"
+  },
+  {
+   "slug": "musnad-imam-shafii",
+   "nameEn": "Musnad Imam Shafi'i",
+   "nameAr": "مسند الإمام الشافعي",
+   "authorEn": "Imam Shafi'i (rh)",
+   "hadithCount": 1819,
+   "chapterCount": 32,
+   "bytes": 647912,
+   "sha": "3fa8281a16c15e8b62b2a368f1e53ab443cf26a94cf0eff56e7c734907f77e79"
+  },
+  {
+   "slug": "sunan-shafii",
+   "nameEn": "Sunan al-Shafi'i",
+   "nameAr": "السنن المأثورة",
+   "authorEn": "Imam Shafi'i (rh)",
+   "hadithCount": 648,
+   "chapterCount": 44,
+   "bytes": 270273,
+   "sha": "a5d75106171033632dbef8a903f6b37974a85dcf89cb2a1728bb95424d573ddc"
+  }
+ ]
+}

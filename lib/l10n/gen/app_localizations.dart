@@ -103,7 +103,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Azkar & Dhikr'**
+  /// **'Muawiyah'**
   String get appTitle;
 
   /// No description provided for @tasbihCounterTitle.
@@ -178,6 +178,12 @@ abstract class AppLocalizations {
   /// **'Home'**
   String get navHome;
 
+  /// No description provided for @navAzkar.
+  ///
+  /// In en, this message translates to:
+  /// **'Azkar'**
+  String get navAzkar;
+
   /// No description provided for @navFavorites.
   ///
   /// In en, this message translates to:
@@ -195,6 +201,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings'**
   String get navSettings;
+
+  /// No description provided for @navBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Books'**
+  String get navBooks;
+
+  /// No description provided for @booksQuranSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'114 surahs'**
+  String get booksQuranSubtitle;
 
   /// No description provided for @comingSoonLabel.
   ///
@@ -219,12 +237,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hadith'**
   String get hadithLabel;
-
-  /// No description provided for @virtueLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Virtue'**
-  String get virtueLabel;
 
   /// No description provided for @referenceLabel.
   ///
@@ -304,6 +316,12 @@ abstract class AppLocalizations {
   /// **'Couldn\'t get your location. Please try again.'**
   String get locationGenericErrorMessage;
 
+  /// No description provided for @locationTimeoutMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting your location is taking too long. Move near a window, or enter your location manually.'**
+  String get locationTimeoutMessage;
+
   /// No description provided for @retryLabel.
   ///
   /// In en, this message translates to:
@@ -331,20 +349,56 @@ abstract class AppLocalizations {
   /// No description provided for @qiblaCompassUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'A live compass isn\'t available on this device or browser. Here\'s the calculated direction based on your location:'**
+  /// **'This device has no compass sensor, so the needle can\'t move. The bearing above is calculated from your location.'**
   String get qiblaCompassUnavailable;
 
-  /// No description provided for @qiblaEnableCompassButton.
+  /// No description provided for @qiblaLocatingMessage.
   ///
   /// In en, this message translates to:
-  /// **'Enable compass'**
-  String get qiblaEnableCompassButton;
+  /// **'Finding your location…'**
+  String get qiblaLocatingMessage;
+
+  /// No description provided for @qiblaWaitingForCompass.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the phone flat and move it in a figure-eight to wake the compass.'**
+  String get qiblaWaitingForCompass;
 
   /// No description provided for @settingsCalculationMethodHeader.
   ///
   /// In en, this message translates to:
   /// **'Prayer Calculation Method'**
   String get settingsCalculationMethodHeader;
+
+  /// No description provided for @settingsAsrMethodHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Asr calculation'**
+  String get settingsAsrMethodHeader;
+
+  /// No description provided for @asrStandardLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get asrStandardLabel;
+
+  /// No description provided for @asrStandardDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Shafi\'i, Maliki, Hanbali'**
+  String get asrStandardDescription;
+
+  /// No description provided for @asrHanafiLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hanafi'**
+  String get asrHanafiLabel;
+
+  /// No description provided for @asrHanafiDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Asr about an hour later'**
+  String get asrHanafiDescription;
 
   /// No description provided for @settingsThemeHeader.
   ///
@@ -580,6 +634,42 @@ abstract class AppLocalizations {
   /// **'Dark'**
   String get appearanceDark;
 
+  /// No description provided for @skyFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Living sky'**
+  String get skyFull;
+
+  /// No description provided for @skyFullDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Full sunrise and sunset colour, dawn purples and evening reds.'**
+  String get skyFullDesc;
+
+  /// No description provided for @skyCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm sky'**
+  String get skyCalm;
+
+  /// No description provided for @skyCalmDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'The same light, without the reds and purples. Steel blue to pale gold.'**
+  String get skyCalmDesc;
+
+  /// No description provided for @skyWarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Golden sky'**
+  String get skyWarm;
+
+  /// No description provided for @skyWarmDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Amber sunrises and sundowns, honey at noon, warm charcoal at night.'**
+  String get skyWarmDesc;
+
   /// No description provided for @settingsAccentHeader.
   ///
   /// In en, this message translates to:
@@ -723,6 +813,678 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{city} · {time}'**
   String prayerTimesSubtitle(String city, String time);
+
+  /// No description provided for @navQuran.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran'**
+  String get navQuran;
+
+  /// No description provided for @quranTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran'**
+  String get quranTitle;
+
+  /// No description provided for @quranVersesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} verses'**
+  String quranVersesLabel(int count);
+
+  /// No description provided for @quranMeccan.
+  ///
+  /// In en, this message translates to:
+  /// **'Meccan'**
+  String get quranMeccan;
+
+  /// No description provided for @quranMedinan.
+  ///
+  /// In en, this message translates to:
+  /// **'Medinan'**
+  String get quranMedinan;
+
+  /// No description provided for @quranContinueReadingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue reading'**
+  String get quranContinueReadingLabel;
+
+  /// No description provided for @quranContinueReadingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{surah} · Ayah {verse}'**
+  String quranContinueReadingSubtitle(String surah, int verse);
+
+  /// No description provided for @quranLoadErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the Quran. Check your connection and try again.'**
+  String get quranLoadErrorMessage;
+
+  /// No description provided for @quranPlayAyahTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Play recitation'**
+  String get quranPlayAyahTooltip;
+
+  /// No description provided for @quranPauseAyahTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause recitation'**
+  String get quranPauseAyahTooltip;
+
+  /// No description provided for @quranBookmarkAyahTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark this ayah'**
+  String get quranBookmarkAyahTooltip;
+
+  /// No description provided for @tasbihTapAnywhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap anywhere'**
+  String get tasbihTapAnywhere;
+
+  /// No description provided for @tasbihRoundLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {current} of {total}'**
+  String tasbihRoundLabel(int current, int total);
+
+  /// No description provided for @tasbihVibrationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibrates on every tap'**
+  String get tasbihVibrationHint;
+
+  /// No description provided for @beadDots.
+  ///
+  /// In en, this message translates to:
+  /// **'Dots'**
+  String get beadDots;
+
+  /// No description provided for @beadRings.
+  ///
+  /// In en, this message translates to:
+  /// **'Rings'**
+  String get beadRings;
+
+  /// No description provided for @beadPearls.
+  ///
+  /// In en, this message translates to:
+  /// **'Pearls'**
+  String get beadPearls;
+
+  /// No description provided for @beadBars.
+  ///
+  /// In en, this message translates to:
+  /// **'Bars'**
+  String get beadBars;
+
+  /// No description provided for @settingsCountdownHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Countdown'**
+  String get settingsCountdownHeader;
+
+  /// No description provided for @countdownFormatCompact.
+  ///
+  /// In en, this message translates to:
+  /// **'2h 36m'**
+  String get countdownFormatCompact;
+
+  /// No description provided for @countdownFormatLong.
+  ///
+  /// In en, this message translates to:
+  /// **'2 hours 36 minutes'**
+  String get countdownFormatLong;
+
+  /// No description provided for @unitHourShort.
+  ///
+  /// In en, this message translates to:
+  /// **'h'**
+  String get unitHourShort;
+
+  /// No description provided for @unitMinuteShort.
+  ///
+  /// In en, this message translates to:
+  /// **'m'**
+  String get unitMinuteShort;
+
+  /// No description provided for @unitHourLong.
+  ///
+  /// In en, this message translates to:
+  /// **'{count,plural,one{hour}other{hours}}'**
+  String unitHourLong(int count);
+
+  /// No description provided for @unitMinuteLong.
+  ///
+  /// In en, this message translates to:
+  /// **'{count,plural,one{minute}other{minutes}}'**
+  String unitMinuteLong(int count);
+
+  /// No description provided for @untilPrayerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'until {prayer}'**
+  String untilPrayerLabel(String prayer);
+
+  /// No description provided for @nowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get nowLabel;
+
+  /// No description provided for @beginLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin'**
+  String get beginLabel;
+
+  /// No description provided for @tasbihShortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasbih'**
+  String get tasbihShortLabel;
+
+  /// No description provided for @tasbihTodayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} today'**
+  String tasbihTodayLabel(int count);
+
+  /// No description provided for @savedCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} saved'**
+  String savedCountLabel(int count);
+
+  /// No description provided for @previousLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get previousLabel;
+
+  /// No description provided for @quranSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search surah…'**
+  String get quranSearchHint;
+
+  /// No description provided for @settingsLocationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get settingsLocationLabel;
+
+  /// No description provided for @settingsVersionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get settingsVersionLabel;
+
+  /// No description provided for @quranTajweedTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed colours'**
+  String get quranTajweedTooltip;
+
+  /// No description provided for @quranTypographyTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size & font'**
+  String get quranTypographyTooltip;
+
+  /// No description provided for @quranTypographyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading text'**
+  String get quranTypographyTitle;
+
+  /// No description provided for @quranFontLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic font'**
+  String get quranFontLabel;
+
+  /// No description provided for @quranFontSizeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get quranFontSizeLabel;
+
+  /// No description provided for @quranWordByWordTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Word by word'**
+  String get quranWordByWordTooltip;
+
+  /// No description provided for @quranRecitationLoadErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this recitation. Check your connection.'**
+  String get quranRecitationLoadErrorMessage;
+
+  /// No description provided for @settingsQuranHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran'**
+  String get settingsQuranHeader;
+
+  /// No description provided for @settingsReciterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reciter'**
+  String get settingsReciterLabel;
+
+  /// No description provided for @settingsTajweedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed colours'**
+  String get settingsTajweedLabel;
+
+  /// No description provided for @settingsWordByWordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Word-by-word translation'**
+  String get settingsWordByWordLabel;
+
+  /// No description provided for @backgroundSky.
+  ///
+  /// In en, this message translates to:
+  /// **'Live sky'**
+  String get backgroundSky;
+
+  /// No description provided for @backgroundBlack.
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get backgroundBlack;
+
+  /// No description provided for @backgroundMidnight.
+  ///
+  /// In en, this message translates to:
+  /// **'Midnight'**
+  String get backgroundMidnight;
+
+  /// No description provided for @backgroundSand.
+  ///
+  /// In en, this message translates to:
+  /// **'Sand'**
+  String get backgroundSand;
+
+  /// No description provided for @backgroundOlive.
+  ///
+  /// In en, this message translates to:
+  /// **'Olive'**
+  String get backgroundOlive;
+
+  /// No description provided for @backgroundPlum.
+  ///
+  /// In en, this message translates to:
+  /// **'Plum'**
+  String get backgroundPlum;
+
+  /// No description provided for @backgroundRose.
+  ///
+  /// In en, this message translates to:
+  /// **'Rose'**
+  String get backgroundRose;
+
+  /// No description provided for @backgroundBlush.
+  ///
+  /// In en, this message translates to:
+  /// **'Blush'**
+  String get backgroundBlush;
+
+  /// No description provided for @zakatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat'**
+  String get zakatTitle;
+
+  /// No description provided for @zakatEntrySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nisab & calculator'**
+  String get zakatEntrySubtitle;
+
+  /// No description provided for @zakatNisabHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Nisab threshold'**
+  String get zakatNisabHeader;
+
+  /// No description provided for @zakatGoldNisab.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold nisab'**
+  String get zakatGoldNisab;
+
+  /// No description provided for @zakatSilverNisab.
+  ///
+  /// In en, this message translates to:
+  /// **'Silver nisab'**
+  String get zakatSilverNisab;
+
+  /// No description provided for @zakatNisabDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{grams} g at {price} / g'**
+  String zakatNisabDetail(int grams, String price);
+
+  /// No description provided for @zakatPricesAsOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Metal prices as of {when}'**
+  String zakatPricesAsOf(String when);
+
+  /// No description provided for @zakatYourWealthHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Your wealth'**
+  String get zakatYourWealthHeader;
+
+  /// No description provided for @zakatAssetsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakatable assets'**
+  String get zakatAssetsLabel;
+
+  /// No description provided for @zakatAssetsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash, gold, silver, stocks, business goods'**
+  String get zakatAssetsHint;
+
+  /// No description provided for @zakatLiabilitiesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Liabilities'**
+  String get zakatLiabilitiesLabel;
+
+  /// No description provided for @zakatLiabilitiesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts due now'**
+  String get zakatLiabilitiesHint;
+
+  /// No description provided for @zakatDueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat due (2.5%)'**
+  String get zakatDueLabel;
+
+  /// No description provided for @zakatNotDueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Below nisab — no zakat due'**
+  String get zakatNotDueLabel;
+
+  /// No description provided for @zakatSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Net wealth {net} against a nisab of {nisab}.'**
+  String zakatSummary(String net, String nisab);
+
+  /// No description provided for @zakatDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'A guide, not a fatwa: nisab is priced from live gold and silver, and scholars differ on which threshold and which assets apply. Ask a scholar for your situation.'**
+  String get zakatDisclaimer;
+
+  /// No description provided for @zakatNoPricesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Nisab is priced in live gold and silver, so this needs the internet once. Connect and try again — the last prices are then kept for offline use.'**
+  String get zakatNoPricesMessage;
+
+  /// No description provided for @duasTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Duas'**
+  String get duasTitle;
+
+  /// No description provided for @duasSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplications for every occasion'**
+  String get duasSubtitle;
+
+  /// No description provided for @duasSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search occasions…'**
+  String get duasSearchHint;
+
+  /// No description provided for @hadithLibraryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith'**
+  String get hadithLibraryTitle;
+
+  /// No description provided for @hadithLibrarySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} collections, read offline'**
+  String hadithLibrarySubtitle(int count);
+
+  /// No description provided for @hadithCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} hadith'**
+  String hadithCountLabel(int count);
+
+  /// No description provided for @hadithFreeSpaceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Free space'**
+  String get hadithFreeSpaceLabel;
+
+  /// No description provided for @hadithFreeSpaceConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Free the space used by {book}? It stays available offline and is prepared again next time you open it.'**
+  String hadithFreeSpaceConfirmMessage(String book);
+
+  /// No description provided for @hadithPrepareErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open this book. Try again.'**
+  String get hadithPrepareErrorMessage;
+
+  /// No description provided for @hadithPreparingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing this book…'**
+  String get hadithPreparingMessage;
+
+  /// No description provided for @hadithSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search this book…'**
+  String get hadithSearchHint;
+
+  /// No description provided for @hadithSearchNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found.'**
+  String get hadithSearchNoResults;
+
+  /// No description provided for @hadithChaptersLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} chapters'**
+  String hadithChaptersLabel(int count);
+
+  /// No description provided for @hadithNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith {number}'**
+  String hadithNumberLabel(String number);
+
+  /// No description provided for @hadithGradeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade'**
+  String get hadithGradeLabel;
+
+  /// No description provided for @hadithReferenceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get hadithReferenceLabel;
+
+  /// No description provided for @hadithExplanationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Explanation'**
+  String get hadithExplanationLabel;
+
+  /// No description provided for @cancelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancelLabel;
+
+  /// No description provided for @hadithAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Text from Tohed (en.tohed.com)'**
+  String get hadithAttribution;
+
+  /// No description provided for @quranTajweedLegendTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour key'**
+  String get quranTajweedLegendTooltip;
+
+  /// No description provided for @quranTajweedLegendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed colour key'**
+  String get quranTajweedLegendTitle;
+
+  /// No description provided for @quranTajweedLegendNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A rule colours every letter it acts on — including the letter a nūn or tanwīn hides into or merges with, which is why the next word can begin in the same colour. Colours follow quran.com, lightened only enough to stay readable on a dark page.'**
+  String get quranTajweedLegendNote;
+
+  /// No description provided for @quranHighlightWordsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlight words while playing'**
+  String get quranHighlightWordsLabel;
+
+  /// No description provided for @quranHighlightAccuracyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Word timings come from QUL and are not equally precise for every reciter. If the highlight drifts, switch it off — playback still moves ayah by ayah.'**
+  String get quranHighlightAccuracyNote;
+
+  /// No description provided for @quranTranslationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation'**
+  String get quranTranslationLabel;
+
+  /// No description provided for @quranTranslationSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search language or translator…'**
+  String get quranTranslationSearchHint;
+
+  /// No description provided for @quranTranslationLoadErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the translation list. Check your connection.'**
+  String get quranTranslationLoadErrorMessage;
+
+  /// No description provided for @quranAyahSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search surah, ayah or meaning…'**
+  String get quranAyahSearchHint;
+
+  /// No description provided for @quranSearchSurahsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Surahs'**
+  String get quranSearchSurahsTab;
+
+  /// No description provided for @quranSearchAyahsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayahs'**
+  String get quranSearchAyahsTab;
+
+  /// No description provided for @quranSearchAyahsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found. Try fewer words.'**
+  String get quranSearchAyahsEmpty;
+
+  /// No description provided for @quranSearchAyahsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a word from the Arabic or the translation.'**
+  String get quranSearchAyahsHint;
+
+  /// No description provided for @hadithChaptersTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapters'**
+  String get hadithChaptersTooltip;
+
+  /// No description provided for @hadithReadAllLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Read all'**
+  String get hadithReadAllLabel;
+
+  /// No description provided for @hadithChaptersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapters'**
+  String get hadithChaptersTitle;
+
+  /// No description provided for @duasMachineTranslationNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Translated automatically. The Arabic is the source; the English is the reference translation.'**
+  String get duasMachineTranslationNote;
+
+  /// No description provided for @settingsDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Any resemblance in design, naming or features to other apps or websites is coincidental — this app\'s design and code were researched and built with AI assistance.'**
+  String get settingsDisclaimer;
+
+  /// No description provided for @machineTranslationNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Translated automatically. The Arabic narration is the source.'**
+  String get machineTranslationNote;
+
+  /// No description provided for @quranPaletteMushaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Mushaf colours'**
+  String get quranPaletteMushaf;
+
+  /// No description provided for @quranPaletteQul.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule colours'**
+  String get quranPaletteQul;
+
+  /// No description provided for @azkarDetailsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The narration this dhikr comes from, and its reference.'**
+  String get azkarDetailsHint;
 }
 
 class _AppLocalizationsDelegate

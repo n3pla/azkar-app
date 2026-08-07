@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-/// Three concentric mihrab-arch outlines, bleeding off the top of the Home
-/// hero -- CSS-border shapes in the design handoff, replacing the old
-/// photographic marble/arch artwork entirely. Purely decorative; sits behind
-/// the hero's real content.
+/// A single mihrab-arch outline bleeding off the top of the Home hero --
+/// a CSS-border shape, replacing the old photographic marble/arch artwork.
+/// Purely decorative; sits behind the hero's real content. Pared down from
+/// three concentric arches to one for a quieter, less ornamental hero.
 class MihrabArches extends StatelessWidget {
   final Color color;
 
@@ -16,9 +16,13 @@ class MihrabArches extends StatelessWidget {
         alignment: Alignment.topCenter,
         clipBehavior: Clip.none,
         children: [
-          _arch(width: 210, height: 300, radius: 105, opacity: 0.5, offset: -70),
-          _arch(width: 152, height: 250, radius: 76, opacity: 0.42, offset: -60),
-          _arch(width: 96, height: 200, radius: 48, opacity: 0.32, offset: -50),
+          _arch(
+            width: 210,
+            height: 300,
+            radius: 105,
+            opacity: 0.28,
+            offset: -70,
+          ),
         ],
       ),
     );

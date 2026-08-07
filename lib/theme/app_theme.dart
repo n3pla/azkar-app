@@ -1,16 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../widgets/glow_card.dart';
 import 'accent_theme.dart';
 
+/// Shared corner radii for the Badr Lite design -- glass cards/sheets are
+/// rounded throughout, unlike the old radius-0 wireframe look.
+class AppRadius {
+  AppRadius._();
+  static const double card = 18;
+  static const double sheet = 26;
+  static const double pill = 999;
+}
+
 /// Builds the app's [ThemeData] from the accent-derived [AppTokens].
 ///
-/// Replaces the old fixed Stone/Rose/Dark skin system: there is now exactly
-/// one theme shape, parameterised by the 10 computed tokens. Border radius
-/// is 0 everywhere by default -- the design's only rounded elements (the nav
-/// pill, circular buttons/dots/toggles) opt in to rounding explicitly at the
-/// widget level rather than through the theme.
+/// Card/input default radius is [AppRadius.card] -- the Badr Lite design
+/// rounds every glass card, unlike the old radius-0 wireframe look.
 class AppTheme {
   AppTheme._();
 
@@ -31,7 +36,9 @@ class AppTheme {
       useMaterial3: true,
       brightness: colorScheme.brightness,
       colorScheme: colorScheme,
-      fontFamily: fontFamily == 'Manrope' ? null : fontFamily,
+      // Every family is bundled now, so this is a plain family name -- no
+      // font package indirection, and no weights missing from the registry.
+      fontFamily: fontFamily,
       scaffoldBackgroundColor: t.bg,
       splashFactory: NoSplash.splashFactory,
       dividerColor: t.div,
@@ -41,7 +48,7 @@ class AppTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.zero,
+          borderRadius: BorderRadius.circular(AppRadius.card),
           side: BorderSide(color: t.div),
         ),
       ),
@@ -57,20 +64,17 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
       ),
-      textTheme:
-          (fontFamily == 'Manrope'
-                  ? GoogleFonts.manropeTextTheme(
-                      ThemeData(brightness: colorScheme.brightness).textTheme,
-                    )
-                  : ThemeData(
-                      brightness: colorScheme.brightness,
-                    ).textTheme.apply(fontFamily: fontFamily))
-              .apply(bodyColor: t.text, displayColor: t.text),
+      // `fontFamily` above already applies the family to every text style, so
+      // this only needs to carry the colors.
+      textTheme: ThemeData(brightness: colorScheme.brightness).textTheme.apply(
+        bodyColor: t.text,
+        displayColor: t.text,
+      ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: t.tile,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.zero,
+          borderRadius: BorderRadius.circular(AppRadius.card),
           borderSide: BorderSide(color: t.div),
         ),
       ),

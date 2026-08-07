@@ -9,7 +9,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appTitle => 'الأذكار والتسبيح';
+  String get appTitle => 'معاوية';
 
   @override
   String get tasbihCounterTitle => 'عداد التسبيح';
@@ -52,6 +52,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navHome => 'الرئيسية';
 
   @override
+  String get navAzkar => 'الأذكار';
+
+  @override
   String get navFavorites => 'المفضلة';
 
   @override
@@ -59,6 +62,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get navSettings => 'الإعدادات';
+
+  @override
+  String get navBooks => 'الكتب';
+
+  @override
+  String get booksQuranSubtitle => '١١٤ سورة';
 
   @override
   String get comingSoonLabel => 'قريباً';
@@ -71,9 +80,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hadithLabel => 'الحديث';
-
-  @override
-  String get virtueLabel => 'الفضل';
 
   @override
   String get referenceLabel => 'المرجع';
@@ -121,6 +127,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get locationGenericErrorMessage => 'تعذّر تحديد موقعك. حاول مرة أخرى.';
 
   @override
+  String get locationTimeoutMessage =>
+      'تحديد موقعك يستغرق وقتًا طويلًا. اقترب من نافذة أو أدخل موقعك يدويًا.';
+
+  @override
   String get retryLabel => 'إعادة المحاولة';
 
   @override
@@ -136,13 +146,32 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get qiblaCompassUnavailable =>
-      'البوصلة الحية غير متاحة على هذا الجهاز أو المتصفح. إليك الاتجاه المحسوب بناءً على موقعك:';
+      'لا يحتوي هذا الجهاز على حسّاس بوصلة، لذا لا يتحرك المؤشر. الاتجاه أعلاه محسوب من موقعك.';
 
   @override
-  String get qiblaEnableCompassButton => 'تفعيل البوصلة';
+  String get qiblaLocatingMessage => 'جارٍ تحديد موقعك…';
+
+  @override
+  String get qiblaWaitingForCompass =>
+      'أمسك الهاتف أفقيًا وحرّكه على شكل الرقم ٨ لتنشيط البوصلة.';
 
   @override
   String get settingsCalculationMethodHeader => 'طريقة حساب أوقات الصلاة';
+
+  @override
+  String get settingsAsrMethodHeader => 'حساب العصر';
+
+  @override
+  String get asrStandardLabel => 'الجمهور';
+
+  @override
+  String get asrStandardDescription => 'الشافعي والمالكي والحنبلي';
+
+  @override
+  String get asrHanafiLabel => 'الحنفي';
+
+  @override
+  String get asrHanafiDescription => 'العصر متأخر بنحو ساعة';
 
   @override
   String get settingsThemeHeader => 'المظهر';
@@ -275,6 +304,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appearanceDark => 'ليلي';
 
   @override
+  String get skyFull => 'سماء حية';
+
+  @override
+  String get skyFullDesc =>
+      'ألوان الشروق والغروب كاملة، بنفسجي الفجر وأحمر المساء.';
+
+  @override
+  String get skyCalm => 'سماء هادئة';
+
+  @override
+  String get skyCalmDesc =>
+      'نفس الضوء بلا أحمر أو بنفسجي. أزرق فولاذي وذهب باهت.';
+
+  @override
+  String get skyWarm => 'سماء ذهبية';
+
+  @override
+  String get skyWarmDesc =>
+      'شروق وغروب عنبري، عسل عند الظهيرة، وفحم دافئ ليلاً.';
+
+  @override
   String get settingsAccentHeader => 'اللون المميز';
 
   @override
@@ -355,4 +405,392 @@ class AppLocalizationsAr extends AppLocalizations {
   String prayerTimesSubtitle(String city, String time) {
     return '$city · $time';
   }
+
+  @override
+  String get navQuran => 'القرآن';
+
+  @override
+  String get quranTitle => 'القرآن الكريم';
+
+  @override
+  String quranVersesLabel(int count) {
+    return '$count آية';
+  }
+
+  @override
+  String get quranMeccan => 'مكية';
+
+  @override
+  String get quranMedinan => 'مدنية';
+
+  @override
+  String get quranContinueReadingLabel => 'متابعة القراءة';
+
+  @override
+  String quranContinueReadingSubtitle(String surah, int verse) {
+    return '$surah · الآية $verse';
+  }
+
+  @override
+  String get quranLoadErrorMessage =>
+      'تعذّر تحميل القرآن. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get quranPlayAyahTooltip => 'تشغيل التلاوة';
+
+  @override
+  String get quranPauseAyahTooltip => 'إيقاف التلاوة';
+
+  @override
+  String get quranBookmarkAyahTooltip => 'إضافة هذه الآية إلى المفضلة';
+
+  @override
+  String get tasbihTapAnywhere => 'اضغط في أي مكان';
+
+  @override
+  String tasbihRoundLabel(int current, int total) {
+    return 'جولة $current من $total';
+  }
+
+  @override
+  String get tasbihVibrationHint => 'اهتزاز عند كل ضغطة';
+
+  @override
+  String get beadDots => 'نقاط';
+
+  @override
+  String get beadRings => 'حلقات';
+
+  @override
+  String get beadPearls => 'لؤلؤ';
+
+  @override
+  String get beadBars => 'شرطات';
+
+  @override
+  String get settingsCountdownHeader => 'العد التنازلي';
+
+  @override
+  String get countdownFormatCompact => '٢ س ٣٦ د';
+
+  @override
+  String get countdownFormatLong => '٢ ساعة ٣٦ دقيقة';
+
+  @override
+  String get unitHourShort => 'س';
+
+  @override
+  String get unitMinuteShort => 'د';
+
+  @override
+  String unitHourLong(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ساعة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String unitMinuteLong(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'دقيقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String untilPrayerLabel(String prayer) {
+    return 'حتى $prayer';
+  }
+
+  @override
+  String get nowLabel => 'الآن';
+
+  @override
+  String get beginLabel => 'ابدأ';
+
+  @override
+  String get tasbihShortLabel => 'التسبيح';
+
+  @override
+  String tasbihTodayLabel(int count) {
+    return '$count اليوم';
+  }
+
+  @override
+  String savedCountLabel(int count) {
+    return '$count محفوظ';
+  }
+
+  @override
+  String get previousLabel => 'السابق';
+
+  @override
+  String get quranSearchHint => 'ابحث عن سورة…';
+
+  @override
+  String get settingsLocationLabel => 'الموقع';
+
+  @override
+  String get settingsVersionLabel => 'الإصدار';
+
+  @override
+  String get quranTajweedTooltip => 'تلوين التجويد';
+
+  @override
+  String get quranTypographyTooltip => 'حجم الخط ونوعه';
+
+  @override
+  String get quranTypographyTitle => 'نص القراءة';
+
+  @override
+  String get quranFontLabel => 'الخط العربي';
+
+  @override
+  String get quranFontSizeLabel => 'حجم الخط';
+
+  @override
+  String get quranWordByWordTooltip => 'كلمة بكلمة';
+
+  @override
+  String get quranRecitationLoadErrorMessage =>
+      'تعذر تحميل هذه التلاوة. تحقق من اتصالك.';
+
+  @override
+  String get settingsQuranHeader => 'القرآن';
+
+  @override
+  String get settingsReciterLabel => 'القارئ';
+
+  @override
+  String get settingsTajweedLabel => 'تلوين التجويد';
+
+  @override
+  String get settingsWordByWordLabel => 'الترجمة كلمة بكلمة';
+
+  @override
+  String get backgroundSky => 'سماء حية';
+
+  @override
+  String get backgroundBlack => 'أسود';
+
+  @override
+  String get backgroundMidnight => 'منتصف الليل';
+
+  @override
+  String get backgroundSand => 'رملي';
+
+  @override
+  String get backgroundOlive => 'زيتوني';
+
+  @override
+  String get backgroundPlum => 'برقوقي';
+
+  @override
+  String get backgroundRose => 'وردي داكن';
+
+  @override
+  String get backgroundBlush => 'وردي فاتح';
+
+  @override
+  String get zakatTitle => 'الزكاة';
+
+  @override
+  String get zakatEntrySubtitle => 'النصاب والحاسبة';
+
+  @override
+  String get zakatNisabHeader => 'حد النصاب';
+
+  @override
+  String get zakatGoldNisab => 'نصاب الذهب';
+
+  @override
+  String get zakatSilverNisab => 'نصاب الفضة';
+
+  @override
+  String zakatNisabDetail(int grams, String price) {
+    return '$grams غرام بسعر $price للغرام';
+  }
+
+  @override
+  String zakatPricesAsOf(String when) {
+    return 'أسعار المعادن بتاريخ $when';
+  }
+
+  @override
+  String get zakatYourWealthHeader => 'أموالك';
+
+  @override
+  String get zakatAssetsLabel => 'الأموال الزكوية';
+
+  @override
+  String get zakatAssetsHint => 'نقد، ذهب، فضة، أسهم، عروض تجارة';
+
+  @override
+  String get zakatLiabilitiesLabel => 'الديون';
+
+  @override
+  String get zakatLiabilitiesHint => 'الديون المستحقة الآن';
+
+  @override
+  String get zakatDueLabel => 'الزكاة الواجبة (2.5%)';
+
+  @override
+  String get zakatNotDueLabel => 'دون النصاب — لا زكاة';
+
+  @override
+  String zakatSummary(String net, String nisab) {
+    return 'صافي المال $net مقابل نصاب $nisab.';
+  }
+
+  @override
+  String get zakatDisclaimer =>
+      'هذا دليل استرشادي وليس فتوى: النصاب محسوب بأسعار الذهب والفضة الحالية، وقد اختلف العلماء في النصاب المعتبر وفي الأموال التي تُزكّى. اسأل أهل العلم في حالتك.';
+
+  @override
+  String get zakatNoPricesMessage =>
+      'يعتمد النصاب على أسعار الذهب والفضة الحالية، لذا يلزم الاتصال بالإنترنت مرة واحدة. اتصل وحاول مجددًا — ثم تُحفظ آخر الأسعار للعمل دون اتصال.';
+
+  @override
+  String get duasTitle => 'الأدعية';
+
+  @override
+  String get duasSubtitle => 'أدعية لكل مناسبة';
+
+  @override
+  String get duasSearchHint => 'ابحث في المناسبات…';
+
+  @override
+  String get hadithLibraryTitle => 'الحديث';
+
+  @override
+  String hadithLibrarySubtitle(int count) {
+    return '$count كتب، للقراءة دون اتصال';
+  }
+
+  @override
+  String hadithCountLabel(int count) {
+    return '$count حديث';
+  }
+
+  @override
+  String get hadithFreeSpaceLabel => 'تحرير مساحة';
+
+  @override
+  String hadithFreeSpaceConfirmMessage(String book) {
+    return 'تحرير المساحة التي يشغلها $book؟ سيظل متاحًا دون اتصال وسيُحضَّر مرة أخرى عند فتحه.';
+  }
+
+  @override
+  String get hadithPrepareErrorMessage => 'تعذر فتح هذا الكتاب. حاول مرة أخرى.';
+
+  @override
+  String get hadithPreparingMessage => 'جارٍ تحضير الكتاب…';
+
+  @override
+  String get hadithSearchHint => 'ابحث في هذا الكتاب…';
+
+  @override
+  String get hadithSearchNoResults => 'لا توجد نتائج.';
+
+  @override
+  String hadithChaptersLabel(int count) {
+    return '$count كتاب';
+  }
+
+  @override
+  String hadithNumberLabel(String number) {
+    return 'حديث $number';
+  }
+
+  @override
+  String get hadithGradeLabel => 'الدرجة';
+
+  @override
+  String get hadithReferenceLabel => 'المرجع';
+
+  @override
+  String get hadithExplanationLabel => 'الشرح';
+
+  @override
+  String get cancelLabel => 'إلغاء';
+
+  @override
+  String get hadithAttribution => 'النص من موقع تحويد (en.tohed.com)';
+
+  @override
+  String get quranTajweedLegendTooltip => 'دليل الألوان';
+
+  @override
+  String get quranTajweedLegendTitle => 'ألوان التجويد';
+
+  @override
+  String get quranTajweedLegendNote =>
+      'يلوّن الحكم كل حرف يقع عليه، ومنه الحرف الذي يُخفى فيه النون أو التنوين أو يُدغم فيه، ولذلك قد تبدأ الكلمة التالية باللون نفسه. الألوان مأخوذة من quran.com وأُفتِحت بالقدر الذي يجعلها مقروءة على خلفية داكنة.';
+
+  @override
+  String get quranHighlightWordsLabel => 'إبراز الكلمات أثناء التلاوة';
+
+  @override
+  String get quranHighlightAccuracyNote =>
+      'توقيتات الكلمات مصدرها QUL وليست بالدقة نفسها لكل قارئ. إن اضطرب الإبراز فأوقفه، وستستمر التلاوة آية بآية.';
+
+  @override
+  String get quranTranslationLabel => 'الترجمة';
+
+  @override
+  String get quranTranslationSearchHint => 'ابحث عن لغة أو مترجم…';
+
+  @override
+  String get quranTranslationLoadErrorMessage =>
+      'تعذر تحميل قائمة الترجمات. تحقق من الاتصال.';
+
+  @override
+  String get quranAyahSearchHint => 'ابحث عن سورة أو آية أو معنى…';
+
+  @override
+  String get quranSearchSurahsTab => 'السور';
+
+  @override
+  String get quranSearchAyahsTab => 'الآيات';
+
+  @override
+  String get quranSearchAyahsEmpty => 'لا توجد نتائج. جرّب كلمات أقل.';
+
+  @override
+  String get quranSearchAyahsHint => 'اكتب كلمة من النص العربي أو من الترجمة.';
+
+  @override
+  String get hadithChaptersTooltip => 'الأبواب';
+
+  @override
+  String get hadithReadAllLabel => 'قراءة الكل';
+
+  @override
+  String get hadithChaptersTitle => 'الأبواب';
+
+  @override
+  String get duasMachineTranslationNote =>
+      'تُرجم آليًا. الأصل هو النص العربي، والإنجليزية ترجمة مرجعية.';
+
+  @override
+  String get settingsDisclaimer =>
+      'أي تشابه في التصميم أو التسمية أو الميزات مع تطبيقات أو مواقع أخرى هو محض مصادفة؛ فقد صُمِّم هذا التطبيق وبُرمج بالاستعانة بالذكاء الاصطناعي.';
+
+  @override
+  String get machineTranslationNote =>
+      'تُرجم آليًا. الأصل هو نص الحديث بالعربية.';
+
+  @override
+  String get quranPaletteMushaf => 'ألوان المصحف';
+
+  @override
+  String get quranPaletteQul => 'ألوان الأحكام';
+
+  @override
+  String get azkarDetailsHint => 'الحديث الذي ورد فيه هذا الذكر، ومرجعه.';
 }

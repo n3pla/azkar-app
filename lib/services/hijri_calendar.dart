@@ -4,6 +4,10 @@
 // on real moon sighting, so it can land a day off from official Ramadan/Eid
 // announcements in a given country -- see hijriOccasionCaveat below.
 
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'ummah_api.dart';
+
 class HijriDate {
   final int year;
   final int month; // 1-12
@@ -85,4 +89,76 @@ HijriDate hijriFromGregorian(DateTime date) {
   final day = l2 - (709 * month) ~/ 24;
   final year = 30 * n + j - 30;
   return HijriDate(year: year, month: month, day: day);
+}
+
+/// A day offset applied on top of [hijriFromGregorian].
+///
+/// The tabular calendar above is a fixed arithmetic rule, so it can land a day
+/// away from the date a country actually announces. This keeps a small
+/// correction (-2..+2 days), refreshed from ummahapi.com at most once a day and
+/// remembered in preferences.
+///
+/// Deliberately a *correction*, not a replacement: the local arithmetic is
+/// always what renders the date, so the app shows a Hijri date on a phone that
+/// has never been online, and a failed or slow request changes nothing.
+class HijriCalendarSync {
+  static const _offsetKey = 'hijri_day_offset';
+  static const _checkedKey = 'hijri_offset_checked_on';
+
+  /// Widest correction accepted. Anything larger means the two calendars
+  /// disagree about the month, not the sighting, and is ignored.
+  static const _maxOffset = 2;
+
+  static int _offset = 0;
+
+  /// Days to add to a Gregorian date before converting it.
+  static int get offset => _offset;
+
+  /// The corrected Hijri date for [date].
+  static HijriDate dateFor(DateTime date) =>
+      hijriFromGregorian(date.add(Duration(days: _offset)));
+
+  /// Loads the stored offset. Cheap, offline, and safe to call at startup.
+  static Future<void> load() async {
+    final prefs = await SharedPreferences.getInstance();
+    _offset = (prefs.getInt(_offsetKey) ?? 0).clamp(-_maxOffset, _maxOffset);
+  }
+
+  /// Refreshes the offset from the provider, at most once per calendar day.
+  /// Never throws and never blocks anything the user is looking at.
+  static Future<void> refresh({DateTime? now, UmmahApi? api}) async {
+    final today = now ?? DateTime.now();
+    final stamp =
+        '${today.year}-${today.month.toString().padLeft(2, '0')}-'
+        '${today.day.toString().padLeft(2, '0')}';
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getString(_checkedKey) == stamp) return;
+
+    final remote = await (api ?? UmmahApi()).hijriFor(today);
+    // Mark the day as checked either way: a provider that is down should not
+    // be retried on every rebuild.
+    await prefs.setString(_checkedKey, stamp);
+    if (remote == null) return;
+
+    final resolved = _offsetMatching(today, remote);
+    if (resolved == null) return;
+    _offset = resolved;
+    await prefs.setInt(_offsetKey, resolved);
+  }
+
+  /// The shift in days that makes the local calendar agree with [remote], or
+  /// null if none within [_maxOffset] does.
+  static int? _offsetMatching(DateTime date, (int, int, int) remote) {
+    for (var shift = 0; shift <= _maxOffset; shift++) {
+      for (final candidate in shift == 0 ? [0] : [shift, -shift]) {
+        final local = hijriFromGregorian(date.add(Duration(days: candidate)));
+        if (local.year == remote.$1 &&
+            local.month == remote.$2 &&
+            local.day == remote.$3) {
+          return candidate;
+        }
+      }
+    }
+    return null;
+  }
 }

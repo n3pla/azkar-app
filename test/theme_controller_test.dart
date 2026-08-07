@@ -44,4 +44,34 @@ void main() {
     await reloaded.load();
     expect(reloaded.dark, isFalse);
   });
+
+  // The home screen has no clock of its own: the arc's sun marker, the "until
+  // X" countdown and the NOW row all advance because this controller ticks and
+  // notifies. If the tick stops firing or stops publishing a fresh `now`, the
+  // home screen silently freezes at whatever time it was opened.
+  testWidgets('the minute clock advances now and notifies', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final controller = ThemeController();
+    await controller.load();
+
+    var notifications = 0;
+    controller.addListener(() => notifications++);
+    final before = controller.now;
+
+    await tester.pump(const Duration(minutes: 3));
+
+    // Once per minute, each one republishing the wall clock. `pump` advances
+    // fake time only, so `DateTime.now()` barely moves -- this pins the
+    // cadence and that `now` is re-read, not that it jumped three minutes.
+    expect(notifications, 3);
+    expect(controller.now.isBefore(before), isFalse);
+    expect(
+      controller.minutesOfDay,
+      controller.now.hour * 60 + controller.now.minute,
+    );
+
+    // Not addTearDown: the binding checks for pending timers before tear-downs
+    // run, and the clock is periodic.
+    controller.dispose();
+  });
 }

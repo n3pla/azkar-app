@@ -161,10 +161,16 @@ class _InvertedCircleClipper extends CustomClipper<Path> {
 
   @override
   Path getClip(Size size) {
-    final fullRect = Path()
-      ..addRect(Rect.fromLTWH(0, 0, size.width, size.height));
-    final circle = Path()..addOval(Rect.fromCircle(center: center, radius: radius));
-    return Path.combine(PathOperation.difference, fullRect, circle);
+    // Recomputed every animation frame (~36 times over 600ms), so this must
+    // stay cheap. PathOperation.difference runs a full boolean path
+    // subtraction each call -- expensive enough on a full-screen clip to
+    // visibly jank the reveal. The even-odd fill rule gives the same
+    // "rect with a circular hole" shape for free: the rasterizer just
+    // XORs the two sub-paths' coverage, no boolean-geometry pass needed.
+    return Path()
+      ..fillType = PathFillType.evenOdd
+      ..addRect(Rect.fromLTWH(0, 0, size.width, size.height))
+      ..addOval(Rect.fromCircle(center: center, radius: radius));
   }
 
   @override

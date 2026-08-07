@@ -1,4 +1,5 @@
 import '../models/azkar.dart';
+import '../utils/search_text.dart';
 import 'azkar_data.dart';
 
 class AzkarRepository {
@@ -25,14 +26,15 @@ class AzkarRepository {
     final categories = _categories;
     final trimmed = query.trim();
     if (categories == null || trimmed.isEmpty) return const [];
-    final lowerQuery = trimmed.toLowerCase();
+    // Folded, not raw: the Arabic in this data carries full harakat, which
+    // nobody types, and the transliterations use apostrophes and macrons.
     final results = <Dhikr>[];
     for (final category in categories) {
       for (final dhikr in category.items) {
-        if (dhikr.arabic.contains(trimmed) ||
-            dhikr.transliteration.toLowerCase().contains(lowerQuery) ||
+        if (matchesAllWords(dhikr.arabic, trimmed) ||
+            matchesAllWords(dhikr.transliteration, trimmed) ||
             dhikr.translation.values.any(
-              (value) => value.toLowerCase().contains(lowerQuery),
+              (value) => matchesAllWords(value, trimmed),
             )) {
           results.add(dhikr);
         }

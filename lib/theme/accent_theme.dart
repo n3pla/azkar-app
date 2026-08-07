@@ -87,6 +87,22 @@ AppTokens buildTheme(Color accent, bool dark) {
   );
 }
 
+/// Returns [t] with [accent] swapped in for `acc`/`acc2`/`glow` -- used to
+/// re-tint the accent-derived palette with the Badr Lite design's live
+/// time-of-day sky accent instead of the manually-picked one.
+AppTokens withAccent(AppTokens t, Color accent) => AppTokens(
+      bg: t.bg,
+      surface: t.surface,
+      text: t.text,
+      muted: t.muted,
+      div: t.div,
+      acc: accent,
+      acc2: accent,
+      glow: accent.withValues(alpha: 0.42),
+      tile: t.tile,
+      onAcc: t.onAcc,
+    );
+
 class AccentPreset {
   final String name;
   final Color color;

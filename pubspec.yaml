@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ^3.12.2
@@ -41,10 +41,21 @@ dependencies:
   shared_preferences: ^2.3.2
   audioplayers: ^6.8.1
   geolocator: ^14.0.3
+  # 5.x, not 3.x: the older geocoding_android compiles against Android SDK 33,
+  # which androidx now refuses to be consumed from -- release builds fail
+  # outright on it.
+  geocoding: ^5.0.0
   adhan_dart: ^2.0.1
   flutter_compass: ^0.8.1
-  google_fonts: ^6.2.1
   http: ^1.2.2
+  # Hadith collections are downloaded as SQLite files -- the biggest holds
+  # 27 MB of text, well past what decoding a JSON blob into memory can take.
+  sqflite: ^2.4.1
+  # Desktop has no native sqflite. Registering the FFI factory there is what
+  # lets the Windows/macOS/Linux build open the hadith packs -- which is also
+  # how the app gets exercised end to end without an Android device.
+  sqflite_common_ffi: ^2.3.3
+  path_provider: ^2.1.4
 
 dev_dependencies:
   flutter_test:
@@ -56,6 +67,12 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  # Verifies the bundled hadith packs against the manifest in
+  # test/hadith_manifest_test.dart.
+  crypto: ^3.0.0
+  # Generates the Android/iOS launcher icons from assets/icon/app_icon.png,
+  # which test/app_icon_golden_test.dart renders from the app's own BadrLogo.
+  flutter_launcher_icons: ^0.14.4
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -77,6 +94,16 @@ flutter:
   #   - images/a_dot_ham.jpeg
   assets:
     - assets/azkar/
+    - assets/hadith/
+    # All 39 hadith collections, gzipped. Bundled rather than downloaded so
+    # the library works on a device that has never had a network connection;
+    # a book is unpacked to storage the first time it is opened, so the
+    # ~162 MB unpacked total only ever materialises for books actually read.
+    # Refresh with tool/fetch_hadith_packs.py.
+    - assets/hadith/packs/
+    - assets/quran/
+    # Not recursive -- the 114 per-surah word files need their own entry.
+    - assets/quran/words/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
@@ -109,3 +136,52 @@ flutter:
         - asset: assets/fonts/Amiri-Regular.ttf
         - asset: assets/fonts/Amiri-Bold.ttf
           weight: 700
+    # The Badr design's three families, bundled rather than fetched at runtime
+    # by google_fonts. Two reasons: a cold offline launch used to render the
+    # whole app in the platform's default face, and -- less visibly -- the
+    # runtime path only registered the weights the text theme happened to ask
+    # for (400/500), so every `fontWeight: w200`/`w300` in the app silently
+    # matched to Regular. Declaring the weights here is what makes the light
+    # end of the type scale actually render light.
+    #
+    # These are the exact files google_fonts would have fetched, verified
+    # against the SHA-256 hashes in its own font manifest.
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-ExtraLight.ttf
+          weight: 200
+        - asset: assets/fonts/Inter-Light.ttf
+          weight: 300
+        - asset: assets/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+    - family: DM Mono
+      fonts:
+        - asset: assets/fonts/DMMono-Regular.ttf
+    - family: Noto Naskh Arabic
+      fonts:
+        - asset: assets/fonts/NotoNaskhArabic-Regular.ttf
+    # Quran scripts offered as reader font choices (see QuranArabicFont),
+    # downloaded from https://qul.tarteel.ai/resources/font :
+    #   UthmanicHafs.ttf     = "QPC Hafs font" (KFGQPC Uthmanic Hafs V22)
+    #   IndopakNastaleeq.ttf = "Indopak Nastaleeq font" (Hanafi v4.2.2,
+    #                          with Waqf Lazmi marks)
+    # Whole-Quran unicode fonts, not the per-page glyph (QCF) fonts -- those
+    # need page-specific glyph codes this app's verse text doesn't carry.
+    - family: Uthmanic Hafs
+      fonts:
+        - asset: assets/fonts/UthmanicHafs.ttf
+    - family: Indopak Nastaleeq
+      fonts:
+        - asset: assets/fonts/IndopakNastaleeq.ttf
+
+# dart run flutter_launcher_icons
+flutter_launcher_icons:
+  image_path: assets/icon/app_icon.png
+  android: true
+  ios: true
+  # iOS rejects icons with transparency, and the source art is opaque anyway.
+  remove_alpha_ios: true

@@ -8,6 +8,8 @@ class PrayerSettingsController extends ChangeNotifier {
   static const _manualLatKey = 'manual_location_latitude';
   static const _manualLngKey = 'manual_location_longitude';
   static const _sourceKey = 'prayer_time_source';
+  static const _madhabKey = 'prayer_asr_madhab';
+  static const _countdownLongKey = 'countdown_format_long';
 
   PrayerCalculationMethod _method = PrayerCalculationMethod.muslimWorldLeague;
   PrayerCalculationMethod get method => _method;
@@ -16,6 +18,16 @@ class PrayerSettingsController extends ChangeNotifier {
   // local astronomical approximation whenever the network is available.
   PrayerSource _source = PrayerSource.online;
   PrayerSource get source => _source;
+
+  /// Which shadow rule sets Asr. Standard (Shafi'i / Maliki / Hanbali) by
+  /// default, matching adhan_dart's and AlAdhan's own defaults.
+  AsrMadhab _madhab = AsrMadhab.standard;
+  AsrMadhab get madhab => _madhab;
+
+  /// The Badr Lite "Countdown" setting: compact ("2h 36m") by default, or
+  /// the spelled-out long form ("2 hours 36 minutes").
+  bool _countdownLong = false;
+  bool get countdownLong => _countdownLong;
 
   double? _manualLatitude;
   double? _manualLongitude;
@@ -33,6 +45,7 @@ class PrayerSettingsController extends ChangeNotifier {
         orElse: () => PrayerCalculationMethod.muslimWorldLeague,
       );
     }
+    _countdownLong = prefs.getBool(_countdownLongKey) ?? false;
     _manualLatitude = prefs.getDouble(_manualLatKey);
     _manualLongitude = prefs.getDouble(_manualLngKey);
     final storedSource = prefs.getString(_sourceKey);
@@ -42,7 +55,21 @@ class PrayerSettingsController extends ChangeNotifier {
         orElse: () => PrayerSource.online,
       );
     }
+    final storedMadhab = prefs.getString(_madhabKey);
+    if (storedMadhab != null) {
+      _madhab = AsrMadhab.values.firstWhere(
+        (value) => value.name == storedMadhab,
+        orElse: () => AsrMadhab.standard,
+      );
+    }
     notifyListeners();
+  }
+
+  Future<void> setMadhab(AsrMadhab madhab) async {
+    _madhab = madhab;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_madhabKey, madhab.name);
   }
 
   Future<void> setMethod(PrayerCalculationMethod method) async {
@@ -57,6 +84,13 @@ class PrayerSettingsController extends ChangeNotifier {
     notifyListeners();
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_sourceKey, source.name);
+  }
+
+  Future<void> setCountdownLong(bool long) async {
+    _countdownLong = long;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_countdownLongKey, long);
   }
 
   Future<void> setManualLocation(double latitude, double longitude) async {

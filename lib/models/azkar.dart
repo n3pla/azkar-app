@@ -6,8 +6,9 @@ class Dhikr {
   final Map<String, String> translation;
   final int repeatCount;
   final String? audioUrl;
+  /// The narration this dhikr comes from, in Arabic. Translations of it live
+  /// in `assets/azkar/hadith_<lang>.json` (see [MachineTranslations]).
   final String? hadithText;
-  final Map<String, String>? virtue;
   final Map<String, String>? sourceCitation;
 
   const Dhikr({
@@ -18,15 +19,11 @@ class Dhikr {
     required this.repeatCount,
     this.audioUrl,
     this.hadithText,
-    this.virtue,
     this.sourceCitation,
   });
 
   String translationFor(String languageCode) =>
       translation[languageCode] ?? translation['en'] ?? '';
-
-  String? virtueFor(String languageCode) =>
-      virtue?[languageCode] ?? virtue?['en'];
 
   String? sourceCitationFor(String languageCode) =>
       sourceCitation?[languageCode] ?? sourceCitation?['en'];
@@ -45,7 +42,6 @@ class Dhikr {
       repeatCount: json['repeatCount'] as int,
       audioUrl: json['audioUrl'] as String?,
       hadithText: json['hadithText'] as String?,
-      virtue: json['virtue'] == null ? null : _stringMap(json['virtue']),
       sourceCitation: json['sourceCitation'] == null
           ? null
           : _stringMap(json['sourceCitation']),
@@ -60,7 +56,6 @@ class Dhikr {
     'repeatCount': repeatCount,
     if (audioUrl != null) 'audioUrl': audioUrl,
     if (hadithText != null) 'hadithText': hadithText,
-    if (virtue != null) 'virtue': virtue,
     if (sourceCitation != null) 'sourceCitation': sourceCitation,
   };
 }

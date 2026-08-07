@@ -1,7 +1,10 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:adhan_dart/adhan_dart.dart';
 import 'package:http/http.dart' as http;
+
+import '../data/kz_cities.dart';
 
 /// Where prayer times are sourced from. Defaults to online: an authentic
 /// published schedule is preferred over a local astronomical approximation
@@ -22,13 +25,17 @@ enum PrayerCalculationMethod {
   tehran,
   northAmerica,
   morocco,
-  // Fajr 16 / Isha 15, matching the "Spiritual Administration of Muslims of
-  // Russia" method documented by aladhan.com's calculation-methods API --
-  // the closest available match for Kazakhstan's DUM-published times, per
-  // user confirmation it lines up with the Sajda app's Kazakhstan times far
-  // better than any adhan_dart built-in preset does.
-  russiaAndKazakhstan,
+  // The Kazakh muftiate's own published schedule (api.muftyat.kz), the source
+  // behind namaz.muftyat.kz. Only for locations inside Kazakhstan; anywhere
+  // else it degrades to the Fajr 16 / Isha 15 angles in [_paramsFor].
+  kazakhstanMuftyat,
 }
+
+/// Which shadow-length rule sets Asr. adhan_dart offers exactly two: the
+/// standard rule (shadow = object length), shared by the Shafi'i, Maliki and
+/// Hanbali schools, and the Hanafi rule (shadow = twice the object length),
+/// which puts Asr roughly 40-60 minutes later.
+enum AsrMadhab { standard, hanafi }
 
 CalculationParameters _paramsFor(PrayerCalculationMethod method) {
   switch (method) {
@@ -58,7 +65,10 @@ CalculationParameters _paramsFor(PrayerCalculationMethod method) {
       return CalculationMethodParameters.northAmerica();
     case PrayerCalculationMethod.morocco:
       return CalculationMethodParameters.morocco();
-    case PrayerCalculationMethod.russiaAndKazakhstan:
+    // Fajr 16 / Isha 15, matching the "Spiritual Administration of Muslims of
+    // Russia" angles -- the fallback when muftyat.kz can't be reached or the
+    // location is outside Kazakhstan.
+    case PrayerCalculationMethod.kazakhstanMuftyat:
       return CalculationParameters(
         method: CalculationMethod.other,
         fajrAngle: 16,
@@ -113,17 +123,19 @@ class PrayerTimeService {
     required double longitude,
     required DateTime date,
     required PrayerCalculationMethod method,
+    AsrMadhab madhab = AsrMadhab.standard,
   }) {
     final coordinates = Coordinates(latitude, longitude);
     final params = _paramsFor(method);
+    params.madhab = madhab == AsrMadhab.hanafi ? Madhab.hanafi : Madhab.shafi;
     // The package's own default (middleOfTheNight for every latitude) isn't
     // sufficient above ~48N/S -- e.g. it puts Astana, Kazakhstan (51.2N)
     // Fajr about 50 minutes earlier than mosque-published times in summer.
     // `recommended` switches to seventhOfTheNight past that threshold, per
     // the library's own documented guidance. Skip this for the
-    // russiaAndKazakhstan preset, which already picked the high-latitude
+    // kazakhstanMuftyat preset, which already picked the high-latitude
     // rule that best matches its own convention (see _paramsFor above).
-    if (method != PrayerCalculationMethod.russiaAndKazakhstan) {
+    if (method != PrayerCalculationMethod.kazakhstanMuftyat) {
       params.highLatitudeRule = HighLatitudeRule.recommended(coordinates);
     }
     final times = PrayerTimes(
@@ -158,7 +170,6 @@ class PrayerTimeService {
     PrayerCalculationMethod.turkiye: 13,
     PrayerCalculationMethod.tehran: 7,
     PrayerCalculationMethod.northAmerica: 2,
-    PrayerCalculationMethod.russiaAndKazakhstan: 14,
   };
 
   /// Prefers an authentic published schedule (the AlAdhan API) over the
@@ -172,8 +183,21 @@ class PrayerTimeService {
     required DateTime date,
     required PrayerCalculationMethod method,
     required PrayerSource source,
+    AsrMadhab madhab = AsrMadhab.standard,
   }) async {
     if (source == PrayerSource.online) {
+      if (method == PrayerCalculationMethod.kazakhstanMuftyat) {
+        try {
+          final muftyat = await fetchMuftyat(
+            latitude: latitude,
+            longitude: longitude,
+            date: date,
+          ).timeout(const Duration(seconds: 8));
+          if (muftyat != null) return muftyat;
+        } catch (_) {
+          // Fall through to the local calculation below.
+        }
+      }
       final aladhanMethod = _aladhanMethodCodes[method];
       if (aladhanMethod != null) {
         try {
@@ -182,6 +206,7 @@ class PrayerTimeService {
             longitude: longitude,
             date: date,
             aladhanMethod: aladhanMethod,
+            madhab: madhab,
           ).timeout(const Duration(seconds: 8));
           if (online != null) return online;
         } catch (_) {
@@ -194,6 +219,7 @@ class PrayerTimeService {
       longitude: longitude,
       date: date,
       method: method,
+      madhab: madhab,
     );
   }
 
@@ -202,6 +228,7 @@ class PrayerTimeService {
     required double longitude,
     required DateTime date,
     required int aladhanMethod,
+    required AsrMadhab madhab,
   }) async {
     final dateStamp =
         '${date.day.toString().padLeft(2, '0')}-${date.month.toString().padLeft(2, '0')}-${date.year}';
@@ -209,6 +236,9 @@ class PrayerTimeService {
       'latitude': '$latitude',
       'longitude': '$longitude',
       'method': '$aladhanMethod',
+      // AlAdhan calls the Asr rule "school": 0 = standard, 1 = Hanafi. Without
+      // it the online path would silently ignore the user's madhab setting.
+      'school': madhab == AsrMadhab.hanafi ? '1' : '0',
     });
     final response = await http.get(uri);
     if (response.statusCode != 200) return null;
@@ -236,5 +266,99 @@ class PrayerTimeService {
       maghrib: parseTime('Maghrib'),
       isha: parseTime('Isha'),
     );
+  }
+
+  /// Nearest muftiate city to [latitude]/[longitude], or null when the point
+  /// is farther than [maxKm] from every one of them -- i.e. outside
+  /// Kazakhstan, where the muftiate publishes nothing.
+  static ({String title, String lat, String lng})? nearestKzCity(
+    double latitude,
+    double longitude, {
+    double maxKm = 200,
+  }) {
+    // ponytail: equirectangular distance, plenty for picking between cities
+    // hundreds of km apart. Swap for haversine only if that stops holding.
+    double distanceKm(({String title, String lat, String lng}) city) {
+      final dLat = double.parse(city.lat) - latitude;
+      final dLng =
+          (double.parse(city.lng) - longitude) *
+          math.cos(latitude * math.pi / 180);
+      return 111.32 * math.sqrt(dLat * dLat + dLng * dLng);
+    }
+
+    var best = kzCities.first;
+    var bestKm = distanceKm(best);
+    for (final city in kzCities.skip(1)) {
+      final km = distanceKm(city);
+      if (km < bestKm) {
+        best = city;
+        bestKm = km;
+      }
+    }
+    return bestKm <= maxKm ? best : null;
+  }
+
+  /// One year of muftiate times per city, keyed "lat,lng,year" -- the API
+  /// only serves whole years, so a day lookup shouldn't re-download one.
+  static final Map<String, Map<String, DailyPrayerTimes>> _muftyatCache = {};
+
+  /// Parses the muftiate's whole-year payload into a date-keyed map.
+  /// Times are Kazakhstan local (UTC+5, country-wide) and are built as local
+  /// `DateTime`s, same as the AlAdhan path above.
+  static Map<String, DailyPrayerTimes> parseMuftyatYear(String body) {
+    final result = (jsonDecode(body) as Map<String, dynamic>)['result'] as List;
+    final days = <String, DailyPrayerTimes>{};
+    for (final entry in result.cast<Map<String, dynamic>>()) {
+      final stamp = entry['Date'] as String;
+      final parts = stamp.split('-').map(int.parse).toList();
+
+      DateTime at(String key) {
+        final hm = (entry[key] as String).split(':');
+        return DateTime(
+          parts[0],
+          parts[1],
+          parts[2],
+          int.parse(hm[0]),
+          int.parse(hm[1]),
+        );
+      }
+
+      days[stamp] = DailyPrayerTimes(
+        fajr: at('fajr'),
+        sunrise: at('sunrise'),
+        dhuhr: at('dhuhr'),
+        asr: at('asr'),
+        maghrib: at('maghrib'),
+        isha: at('isha'),
+      );
+    }
+    return days;
+  }
+
+  /// The Kazakh muftiate's published times for [date], or null if the point
+  /// is outside Kazakhstan or the API doesn't cover that day.
+  Future<DailyPrayerTimes?> fetchMuftyat({
+    required double latitude,
+    required double longitude,
+    required DateTime date,
+  }) async {
+    final city = nearestKzCity(latitude, longitude);
+    if (city == null) return null;
+    final key = '${city.lat},${city.lng},${date.year}';
+    var year = _muftyatCache[key];
+    if (year == null) {
+      final response = await http.get(
+        Uri.https(
+          'api.muftyat.kz',
+          '/prayer-times/${date.year}/${city.lat}/${city.lng}',
+        ),
+      );
+      if (response.statusCode != 200) return null;
+      year = parseMuftyatYear(utf8.decode(response.bodyBytes));
+      _muftyatCache[key] = year;
+    }
+    final stamp =
+        '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
+    return year[stamp];
   }
 }

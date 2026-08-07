@@ -43,3 +43,17 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Dev-only Gemini asset generation staging output
+/tools/generated/
+
+# Release signing: the keystore and its passwords never belong in the repo.
+# See docs/RELEASE.md for how to recreate android/key.properties.
+android/key.properties
+*.jks
+*.keystore
+
+# Local dev artifacts: git worktrees, manual screenshots, golden-test diffs
+/.claude/
+/.screenshots/
+/test/failures/

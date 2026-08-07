@@ -5,14 +5,19 @@ import 'package:provider/provider.dart';
 import 'controllers/favorites_controller.dart';
 import 'controllers/locale_controller.dart';
 import 'controllers/prayer_settings_controller.dart';
+import 'controllers/hadith_library_controller.dart';
+import 'controllers/quran_bookmarks_controller.dart';
+import 'controllers/quran_settings_controller.dart';
 import 'controllers/streak_controller.dart';
-import 'controllers/telegram_controller.dart';
 import 'controllers/theme_controller.dart';
 import 'data/azkar_repository.dart';
 import 'l10n/gen/app_localizations.dart';
-import 'screens/greeting_screen.dart';
+import 'screens/home_shell.dart';
 import 'services/audio_service.dart';
+import 'services/quran_audio_service.dart';
+import 'theme/accent_theme.dart';
 import 'theme/app_theme.dart';
+import 'theme/fonts.dart';
 import 'widgets/skin_transition.dart';
 
 class AzkarApp extends StatelessWidget {
@@ -25,27 +30,35 @@ class AzkarApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => ThemeController()..load()),
         ChangeNotifierProvider(create: (_) => LocaleController()..load()),
         ChangeNotifierProvider(create: (_) => FavoritesController()..load()),
-        ChangeNotifierProvider(create: (_) => PrayerSettingsController()..load()),
+        ChangeNotifierProvider(
+          create: (_) => PrayerSettingsController()..load(),
+        ),
         ChangeNotifierProvider(create: (_) => StreakController()..load()),
         ChangeNotifierProvider(create: (_) => AudioService()),
-        ChangeNotifierProvider(create: (_) => TelegramController()..init()),
+        ChangeNotifierProvider(create: (_) => QuranAudioService()),
+        ChangeNotifierProvider(
+          create: (_) => QuranBookmarksController()..load(),
+        ),
+        ChangeNotifierProvider(create: (_) => QuranSettingsController()..load()),
+        ChangeNotifierProvider(create: (_) => HadithLibraryController()..load()),
         Provider(create: (_) => AzkarRepository()),
       ],
       child: Consumer2<ThemeController, LocaleController>(
         builder: (context, themeController, localeController, _) {
-          // Telegram Mini-App theming no longer drives app colors -- the
-          // accent-derived engine is the only theme source now, always
-          // starting dark with the Ice accent until the user changes it.
+          // The Badr Lite design's accent is the live time-of-day sky color,
+          // not a manually-picked one -- feed it into the *global* ColorScheme so
+          // every default-themed widget (not just screens that explicitly
+          // read ThemeController.sky) tracks it automatically.
           final fontFamily = localeController.locale.languageCode == 'ar'
-              ? 'Amiri'
-              : 'Manrope';
+              ? kArabicFontFamily
+              : kUiFontFamily;
           final effectiveTheme = AppTheme.build(
-            themeController.tokens,
+            withAccent(themeController.tokens, themeController.sky.accent),
             fontFamily: fontFamily,
           );
 
           return MaterialApp(
-            title: 'Azkar & Dhikr',
+            title: 'Muawiyah',
             theme: effectiveTheme,
             darkTheme: effectiveTheme,
             themeMode: ThemeMode.dark,
@@ -57,12 +70,8 @@ class AzkarApp extends StatelessWidget {
               GlobalCupertinoLocalizations.delegate,
             ],
             supportedLocales: AppLocalizations.supportedLocales,
-            navigatorObservers: [
-              context.read<TelegramController>().navigatorObserver,
-            ],
-            builder: (context, child) =>
-                SkinTransitionOverlay(child: child!),
-            home: const GreetingScreen(),
+            builder: (context, child) => SkinTransitionOverlay(child: child!),
+            home: const HomeShell(),
           );
         },
       ),

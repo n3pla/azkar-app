@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Badr sky reference</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #000; }
+  /* Explicit pixels, never 100vw/100vh: Chrome enforces a minimum window
+     width (500px on Windows), so a narrower --window-size still lays out at
+     500 and merely captures a 430px-wide crop of it. Percentage positions
+     would then resolve against the wrong box and slide the sun sideways.
+     Must stay equal to `surface` in test/live_sky_golden_test.dart. */
+  #sky { position: relative; width: 430px; height: 932px; overflow: hidden; }
+  /* Inside the 430x932 crop, but outside #sky so render() cannot wipe it. */
+  #tag { position: absolute; left: 10px; top: 908px; z-index: 9;
+         font: 500 11px/1 -apple-system, Segoe UI, sans-serif; letter-spacing: .12em;
+         color: rgba(255,255,255,.5); }
+</style>
+</head>
+<body>
+<!--
+  Visual reference for the Flutter port of the Badr prototype's sky.
+
+  Everything below the divider is lifted VERBATIM out of the prototype
+  (Badr.html's embedded source: SKY, STARS, hx/mix/calmify/warmify, getSky,
+  sunPos, sunRgb, and the body of skyEl / sunTint / sunCore). It is only
+  re-hosted here because Badr.html keeps the clock in React state behind a
+  play button, so it cannot be driven to an exact minute from outside.
+
+  Do not "improve" any of it -- the whole point is that it renders what the
+  design actually renders, so `test/live_sky_golden_test.dart` output can be
+  compared against it.
+
+  Usage:  sky_reference.html?m=<minutes since midnight>&p=<full|calm|warm>
+-->
+<div id="sky"></div>
+<div id="tag"></div>
+<script>
+// ---------------------------------------------------------------- prototype
+const SKY = [
+  { m:0,    z:"#000208", u:"#010410", l:"#020812", h:"#030c18", a:"#3a5888" },
+  { m:60,   z:"#000208", u:"#010410", l:"#020812", h:"#04091a", a:"#3a5888" },
+  { m:123,  z:"#050318", u:"#0a0628", l:"#150a3a", h:"#200e45", a:"#b49ee8" },
+  { m:240,  z:"#0a0525", u:"#150a40", l:"#280f55", h:"#380f5a", a:"#c4a0e8" },
+  { m:285,  z:"#08062a", u:"#180a45", l:"#3a1060", h:"#5a1868", a:"#d0a0e0" },
+  { m:300,  z:"#100b35", u:"#2a1055", l:"#681862", h:"#8a1e6a", a:"#e0a0d0" },
+  { m:320,  z:"#0f1845", u:"#501850", l:"#c03828", h:"#e85820", a:"#f09060" },
+  { m:335,  z:"#0c2050", u:"#3a1840", l:"#d05020", h:"#f07820", a:"#f0a060" },
+  { m:360,  z:"#0e2860", u:"#5a3020", l:"#c06818", h:"#e08828", a:"#e8b060" },
+  { m:390,  z:"#102860", u:"#1a3060", l:"#8a5830", h:"#c07838", a:"#d0c080" },
+  { m:450,  z:"#0e2a6a", u:"#1a3a7a", l:"#3a5a88", h:"#6a8ab0", a:"#70c0d0" },
+  { m:570,  z:"#0a2060", u:"#183075", l:"#2a4880", h:"#5078a8", a:"#60b0c8" },
+  { m:741,  z:"#082060", u:"#163578", l:"#284885", h:"#4870a8", a:"#5fb3a1" },
+  { m:870,  z:"#0a1e58", u:"#183070", l:"#2a4880", h:"#4a6898", a:"#70b8a0" },
+  { m:991,  z:"#0c1e55", u:"#1a2c68", l:"#304878", h:"#587090", a:"#80c07c" },
+  { m:1050, z:"#101e50", u:"#282a55", l:"#784020", h:"#c07020", a:"#d0b050" },
+  { m:1090, z:"#150f30", u:"#502818", l:"#c06018", h:"#e07820", a:"#e09840" },
+  { m:1120, z:"#120a28", u:"#601830", l:"#c03818", h:"#e85010", a:"#e87040" },
+  { m:1150, z:"#100828", u:"#701430", l:"#d03010", h:"#f05010", a:"#e86050" },
+  { m:1203, z:"#0d0620", u:"#501028", l:"#b02810", h:"#d84010", a:"#e86858" },
+  { m:1230, z:"#090518", u:"#380a28", l:"#801830", h:"#b02848", a:"#d06880" },
+  { m:1260, z:"#060410", u:"#200820", l:"#501028", h:"#781838", a:"#a06898" },
+  { m:1300, z:"#040310", u:"#100618", l:"#200820", h:"#300a28", a:"#7870b0" },
+  { m:1369, z:"#020208", u:"#060412", l:"#0c0618", h:"#120820", a:"#7090c8" },
+  { m:1420, z:"#000208", u:"#010410", l:"#020812", h:"#030a14", a:"#405888" },
+  { m:1440, z:"#000208", u:"#010410", l:"#020812", h:"#030c18", a:"#3a5888" }
+];
+
+const STARS = [[12,8],[28,18],[45,6],[62,14],[78,10],[90,22],[35,30],[55,25],[72,32],[18,40],[88,35],[42,45],[65,20],[80,42],[22,28],[50,38],[10,50],[95,15],[38,55],[70,48],[25,15],[85,28]];
+
+function hx(h){const s=h.replace("#","");return[parseInt(s.slice(0,2),16),parseInt(s.slice(2,4),16),parseInt(s.slice(4,6),16)];}
+function mix(a,b,t){const A=hx(a),B=hx(b);return"rgb("+Math.round(A[0]+(B[0]-A[0])*t)+","+Math.round(A[1]+(B[1]-A[1])*t)+","+Math.round(A[2]+(B[2]-A[2])*t)+")";}
+function calmify(c){
+  const n=c.match(/[\d.]+/g).map(Number);
+  const lum=(n[0]*0.30+n[1]*0.52+n[2]*0.18)/255;
+  const w=Math.pow(lum,1.5);
+  return "rgb("+Math.round(255*(lum*0.42+w*0.34))+","+Math.round(255*(lum*0.74+w*0.20))+","+Math.round(255*Math.min(1,lum*1.18+0.03))+")";
+}
+function warmify(c){
+  const n=c.match(/[\d.]+/g).map(Number);
+  const lum=(n[0]*0.30+n[1]*0.52+n[2]*0.18)/255;
+  const w=Math.pow(lum,1.35);
+  return "rgb("+Math.round(255*Math.min(1,lum*0.86+w*0.42))+","+Math.round(255*(lum*0.70+w*0.26))+","+Math.round(255*(lum*0.46+w*0.06+0.02))+")";
+}
+function getSky(m){
+  for(let i=0;i<SKY.length-1;i++){
+    if(m>=SKY[i].m&&m<SKY[i+1].m){
+      const t=(m-SKY[i].m)/(SKY[i+1].m-SKY[i].m),a=SKY[i],b=SKY[i+1];
+      return{zenith:mix(a.z,b.z,t),upper:mix(a.u,b.u,t),lower:mix(a.l,b.l,t),horizon:mix(a.h,b.h,t),accent:mix(a.a,b.a,t)};
+    }
+  }
+  const s=SKY[0];return{zenith:s.z,upper:s.u,lower:s.l,horizon:s.h,accent:s.a};
+}
+function sunPos(m){
+  const rise=330,set=1230;
+  if(m<rise||m>set)return null;
+  const t=(m-rise)/(set-rise),ang=Math.PI*t;
+  return{x:50+45*Math.cos(Math.PI-ang),y:82-68*Math.sin(ang),alt:Math.sin(ang)};
+}
+function sunRgb(m,alt){
+  if(m<360||m>1200)return"255,100,30";
+  if(alt<0.15)return"255,150,50";
+  if(alt<0.35)return"255,210,90";
+  return"255,238,170";
+}
+
+// `this.palette()` in the prototype; a query param here.
+const PALETTE = new URLSearchParams(location.search).get('p') || 'full';
+
+function sky(m){
+  const s=getSky(m), p=PALETTE;
+  if(p==='full') return s;
+  const f = p==='warm' ? warmify : calmify;
+  return {zenith:f(s.zenith),upper:f(s.upper),lower:f(s.lower),horizon:f(s.horizon),accent:f(s.accent)};
+}
+function sunTint(m,alt){
+  const p=PALETTE;
+  if(p==='warm') return alt>0.5 ? "255,214,142" : "255,182,96";
+  const raw=sunRgb(m,alt);
+  return p==='calm' ? calmify("rgb("+raw+")").replace(/rgb\(|\)/g,'') : raw;
+}
+function sunCore(){
+  const p=PALETTE;
+  if(p==='warm') return ['#fff6de','#ffe6b0','#fff3d4'];
+  if(p==='calm') return ['#f4f9ff','#e8f1fb','#fbfdff'];
+  return ['#ffffff','#fffde8','#fffef5'];
+}
+
+// skyEl(), transcribed from React.createElement to plain DOM. Same elements,
+// same order, same inline styles.
+function el(style, parent){
+  const d=document.createElement('div');
+  d.setAttribute('style', style);
+  parent.appendChild(d);
+  return d;
+}
+
+function render(m){
+  const root=document.getElementById('sky');
+  root.innerHTML='';
+  const s=sky(m), sun=sunPos(m), sr=sun?sunTint(m,sun.alt):"170,190,215";
+  const glow=sun?280+(1-sun.alt)*200:0;
+  const starOp = m<310 ? Math.max(0,.9-m/250) : m>1240 ? Math.min(.9,(m-1240)/160) : 0;
+
+  el('position:absolute;inset:0;background:linear-gradient(to bottom,'
+     +s.zenith+' 0%,'+s.upper+' 30%,'+s.lower+' 65%,'+s.horizon+' 100%)', root);
+
+  STARS.forEach((p,i)=>{
+    const sz=i%5===0?2:1.5;
+    el('position:absolute;width:'+sz+'px;height:'+sz+'px;border-radius:50%;background:#fff;opacity:'
+       +(starOp*(.3+(i%5)*.14))+';top:'+p[1]+'%;left:'+p[0]+'%', root);
+  });
+
+  if(sun&&sun.alt<.35){
+    el('position:absolute;bottom:0;left:0;right:0;height:45%;filter:blur(8px);'
+       +'background:linear-gradient(to top,rgba('+sr+',.55) 0%,rgba('+sr+',.15) 50%,transparent 100%)', root);
+  }
+
+  if(sun){
+    const core=sunCore();
+    const holder=el('position:absolute;left:'+sun.x+'%;top:'+sun.y+'%;transform:translate(-50%,-50%)', root);
+    const orb=(size,bg,blur,shadow)=>el('position:absolute;left:50%;top:50%;width:'+size+'px;height:'+size
+      +'px;border-radius:50%;background:'+bg+';transform:translate(-50%,-50%);'
+      +(blur?'filter:blur('+blur+'px);':'')+(shadow?'box-shadow:'+shadow+';':''), holder);
+    orb(glow*2.6,'radial-gradient(circle,rgba('+sr+',.16) 0%,rgba('+sr+',.05) 42%,transparent 70%)',80);
+    orb(glow*1.6,'radial-gradient(circle,rgba('+sr+',.34) 0%,rgba('+sr+',.11) 46%,transparent 72%)',56);
+    orb(280,'radial-gradient(circle,rgba('+sr+',.72) 0%,rgba('+sr+',.24) 46%,transparent 72%)',38);
+    orb(120,'radial-gradient(circle,'+core[2]+' 0%,rgba('+sr+',.9) 58%,transparent 100%)',18);
+    orb(52,'radial-gradient(circle,'+core[0]+' 0%,'+core[1]+' 42%,rgb('+sr+') 100%)',7,
+        '0 0 70px 26px rgba('+sr+',.55)');
+  }
+
+  el('position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.18) 0%,'
+     +'rgba(0,0,0,.32) 45%,rgba(0,0,0,.58) 100%)', root);
+
+  const hh=String(Math.floor(m/60)).padStart(2,'0'), mm=String(m%60).padStart(2,'0');
+  document.getElementById('tag').textContent='m='+m+'  '+hh+':'+mm+'  '+PALETTE;
+}
+
+render(Number(new URLSearchParams(location.search).get('m') ?? 741));
+</script>
+</body>
+</html>

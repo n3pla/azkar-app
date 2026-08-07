@@ -1,14 +1,16 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../controllers/theme_controller.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../theme/accent_theme.dart';
 import '../widgets/glow_card.dart';
-import '../widgets/header_plate.dart';
-import 'favorites_screen.dart';
+import '../widgets/live_sky_background.dart';
+import 'books_screen.dart';
+import 'categories_screen.dart';
 import 'home_tab.dart';
-import 'search_screen.dart';
 import 'settings_screen.dart';
 
 class HomeShell extends StatefulWidget {
@@ -25,38 +27,40 @@ class _HomeShellState extends State<HomeShell> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final t = appTokensOf(context);
+    // The nav pill's active-tab indicator tracks the live sky accent, same
+    // as every other restyled surface.
+    final t = withAccent(
+      appTokensOf(context),
+      context.watch<ThemeController>().sky.accent,
+    );
 
     // Built lazily (only once a tab has actually been visited, then kept
-    // alive) rather than all four up front: SearchScreen's autofocus
-    // TextField would otherwise silently steal keyboard focus on launch --
-    // IndexedStack only limits paint/hit-testing to the active child, not
-    // focus -- and all three of Home/Favorites/Search would fire
-    // AzkarRepository.loadCategories() concurrently before the user has
-    // even chosen a tab.
+    // alive) rather than all four up front -- see the note this replaced in
+    // the previous 5-tab version for why (autofocus/loadCategories races).
     final tabs = [
       const HomeTab(),
       _visitedIndices.contains(1)
-          ? const FavoritesScreen()
+          ? const BooksScreen()
           : const SizedBox.shrink(),
       _visitedIndices.contains(2)
-          ? const SearchScreen()
+          ? const CategoriesScreen()
           : const SizedBox.shrink(),
       const SettingsScreen(),
     ];
-    final titles = [
-      l10n.appTitle,
-      l10n.navFavorites,
-      l10n.navSearch,
-      l10n.navSettings,
-    ];
-
+    // No app bar: in this design every tab carries its own header, and the
+    // sky runs edge to edge behind them.
     return Scaffold(
       extendBody: true,
-      appBar: AppBar(title: HeaderPlate(title: titles[_selectedIndex])),
-      body: SafeArea(
-        bottom: false,
-        child: IndexedStack(index: _selectedIndex, children: tabs),
+      backgroundColor: Colors.transparent,
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          const LiveSkyBackground(),
+          SafeArea(
+            bottom: false,
+            child: IndexedStack(index: _selectedIndex, children: tabs),
+          ),
+        ],
       ),
       bottomNavigationBar: _FloatingNavPill(
         tokens: t,
@@ -66,22 +70,35 @@ class _HomeShellState extends State<HomeShell> {
           _visitedIndices.add(index);
         }),
         items: [
-          (icon: Icons.home_outlined, selectedIcon: Icons.home, label: l10n.navHome),
-          (icon: Icons.favorite_border, selectedIcon: Icons.favorite, label: l10n.navFavorites),
-          (icon: Icons.search_outlined, selectedIcon: Icons.search, label: l10n.navSearch),
-          (icon: Icons.settings_outlined, selectedIcon: Icons.settings, label: l10n.navSettings),
+          (
+            icon: Icons.home_outlined,
+            selectedIcon: Icons.home,
+            label: l10n.navHome,
+          ),
+          (
+            icon: Icons.menu_book_outlined,
+            selectedIcon: Icons.menu_book,
+            label: l10n.navBooks,
+          ),
+          (
+            icon: Icons.auto_awesome_outlined,
+            selectedIcon: Icons.auto_awesome,
+            label: l10n.navAzkar,
+          ),
+          (
+            icon: Icons.settings_outlined,
+            selectedIcon: Icons.settings,
+            label: l10n.navSettings,
+          ),
         ],
       ),
     );
   }
 }
 
-/// The floating, blurred nav bar from the design handoff -- 999px radius,
-/// translucent `--surface`, a glowing accent-filled indicator on the active
-/// item. Kept as the existing 4-destination nav (the shipped design's own
-/// pill is Home/Settings-only, with Favorites/Search reached differently;
-/// restructuring the app's navigation was out of scope for a visual
-/// refresh, so this only re-skins the existing bar).
+/// The Badr Lite navigation: not a bar but a floating cluster of separate
+/// 52px glass buttons. The active one expands (`flex .22s ease`) to show its
+/// uppercase label; the rest stay icon-only circles.
 class _FloatingNavPill extends StatelessWidget {
   final AppTokens tokens;
   final int selectedIndex;
@@ -99,33 +116,19 @@ class _FloatingNavPill extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 18),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(999),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-          child: Container(
-            height: 64,
-            decoration: BoxDecoration(
-              color: tokens.surface.withValues(alpha: 0.78),
-              borderRadius: BorderRadius.circular(999),
-              border: Border.all(color: tokens.div),
-              boxShadow: [
-                BoxShadow(color: tokens.glow, blurRadius: 26),
-                const BoxShadow(
-                  color: Color(0x73000000),
-                  blurRadius: 34,
-                  offset: Offset(0, 12),
-                ),
-              ],
-            ),
-            child: Row(
-              children: [
-                for (var i = 0; i < items.length; i++)
-                  Expanded(child: _navItem(context, i)),
-              ],
-            ),
-          ),
-        ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          for (var i = 0; i < items.length; i++) ...[
+            if (i > 0) const SizedBox(width: 9),
+            // The active button is the only one allowed to grow; the others
+            // stay at their 52px intrinsic width.
+            if (i == selectedIndex)
+              Flexible(child: _navItem(context, i))
+            else
+              _navItem(context, i),
+          ],
+        ],
       ),
     );
   }
@@ -133,42 +136,59 @@ class _FloatingNavPill extends StatelessWidget {
   Widget _navItem(BuildContext context, int index) {
     final selected = index == selectedIndex;
     final item = items[index];
-    return Padding(
-      padding: const EdgeInsets.all(6),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(999),
-          onTap: () => onSelected(index),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            decoration: BoxDecoration(
-              color: selected ? tokens.acc.withValues(alpha: 0.2) : null,
-              borderRadius: BorderRadius.circular(999),
-              border: selected ? Border.all(color: tokens.acc) : null,
-              boxShadow: selected
-                  ? [BoxShadow(color: tokens.glow, blurRadius: 20)]
-                  : null,
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  selected ? item.selectedIcon : item.icon,
-                  color: selected ? tokens.text : tokens.muted,
-                  size: 20,
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(26),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(26),
+            onTap: () => onSelected(index),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeInOut,
+              height: 52,
+              constraints: const BoxConstraints(minWidth: 52),
+              padding: EdgeInsets.symmetric(horizontal: selected ? 20 : 0),
+              decoration: BoxDecoration(
+                color: Colors.black.withValues(alpha: selected ? 0.44 : 0.28),
+                borderRadius: BorderRadius.circular(26),
+                border: Border.all(
+                  color: Colors.white.withValues(alpha: selected ? 0.34 : 0.16),
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  item.label,
-                  style: TextStyle(
-                    fontSize: 10,
-                    color: selected ? tokens.text : tokens.muted,
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    selected ? item.selectedIcon : item.icon,
+                    color: selected
+                        ? tokens.text
+                        : Colors.white.withValues(alpha: 0.55),
+                    size: 19,
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
+                  if (selected) ...[
+                    const SizedBox(width: 9),
+                    Flexible(
+                      child: Text(
+                        item.label.toUpperCase(),
+                        maxLines: 1,
+                        overflow: TextOverflow.clip,
+                        softWrap: false,
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: 1.4,
+                          color: tokens.text,
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
             ),
           ),
         ),

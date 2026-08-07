@@ -1,20 +1,24 @@
 {
   "@@locale": "en",
-  "appTitle": "Azkar & Dhikr",
+  "appTitle": "Muawiyah",
   "tasbihCounterTitle": "Tasbih Counter",
   "tasbihCounterSubtitle": "Free dhikr counter with haptic feedback",
   "azkarCategoriesHeader": "Azkar Categories",
   "azkarCountLabel": "{count} azkar",
   "@azkarCountLabel": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "doneLabel": "Done",
   "itemsLeftLabel": "{count} left",
   "@itemsLeftLabel": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "resetTooltip": "Reset",
@@ -23,29 +27,41 @@
   "categoryTitleAfterPrayer": "After Prayer",
   "categoryTitleBeforeSleep": "Before Sleep",
   "navHome": "Home",
+  "navAzkar": "Azkar",
   "navFavorites": "Favorites",
   "navSearch": "Search",
   "navSettings": "Settings",
+  "navBooks": "Books",
+  "booksQuranSubtitle": "114 surahs",
   "comingSoonLabel": "Coming soon",
   "showMoreLabel": "Show hadith & details",
   "showLessLabel": "Hide details",
   "hadithLabel": "Hadith",
-  "virtueLabel": "Virtue",
   "referenceLabel": "Reference",
   "settingsLanguageHeader": "Language",
   "hijriDateLabel": "{day} {month} {year} AH",
   "@hijriDateLabel": {
     "placeholders": {
-      "day": { "type": "int" },
-      "month": { "type": "String" },
-      "year": { "type": "int" }
+      "day": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      }
     }
   },
   "prayerNextLabel": "Next: {prayer} — {time}",
   "@prayerNextLabel": {
     "placeholders": {
-      "prayer": { "type": "String" },
-      "time": { "type": "String" }
+      "prayer": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
     }
   },
   "prayerFajr": "Fajr",
@@ -57,18 +73,27 @@
   "locationServiceDisabledMessage": "Location services are turned off. Enable them to see prayer times and Qibla direction.",
   "locationPermissionDeniedMessage": "Location permission is needed to show prayer times and Qibla direction.",
   "locationGenericErrorMessage": "Couldn't get your location. Please try again.",
+  "locationTimeoutMessage": "Getting your location is taking too long. Move near a window, or enter your location manually.",
   "retryLabel": "Retry",
   "qiblaTitle": "Qibla Direction",
   "qiblaEntrySubtitle": "Find the direction to the Kaaba",
   "qiblaBearingLabel": "{degrees}° from North",
   "@qiblaBearingLabel": {
     "placeholders": {
-      "degrees": { "type": "int" }
+      "degrees": {
+        "type": "int"
+      }
     }
   },
-  "qiblaCompassUnavailable": "A live compass isn't available on this device or browser. Here's the calculated direction based on your location:",
-  "qiblaEnableCompassButton": "Enable compass",
+  "qiblaCompassUnavailable": "This device has no compass sensor, so the needle can't move. The bearing above is calculated from your location.",
+  "qiblaLocatingMessage": "Finding your location…",
+  "qiblaWaitingForCompass": "Hold the phone flat and move it in a figure-eight to wake the compass.",
   "settingsCalculationMethodHeader": "Prayer Calculation Method",
+  "settingsAsrMethodHeader": "Asr calculation",
+  "asrStandardLabel": "Standard",
+  "asrStandardDescription": "Shafi'i, Maliki, Hanbali",
+  "asrHanafiLabel": "Hanafi",
+  "asrHanafiDescription": "Asr about an hour later",
   "settingsThemeHeader": "Theme",
   "themeSkinStone": "Stone",
   "themeSkinRose": "Rose",
@@ -89,26 +114,42 @@
   "categoriesTitle": "Azkar Categories",
   "seeAllLabel": "See all {count}",
   "@seeAllLabel": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "recitedCountLabel": "{done} / {total} recited",
   "@recitedCountLabel": {
     "placeholders": {
-      "done": { "type": "int" },
-      "total": { "type": "int" }
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "nextPrayerEyebrow": "NEXT PRAYER",
   "inDurationLabel": "in {hours} hr {minutes} min",
   "@inDurationLabel": {
     "placeholders": {
-      "hours": { "type": "int" },
-      "minutes": { "type": "int" }
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
     }
   },
   "inMinutesLabel": "in {minutes} min",
   "@inMinutesLabel": {
-    "placeholders": { "minutes": { "type": "int" } }
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
   },
   "openLabel": "Open",
   "passedLabel": "Passed",
@@ -116,7 +157,11 @@
   "upcomingLabel": "Upcoming",
   "streakRowLabel": "{count}-day streak",
   "@streakRowLabel": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "streakKeepGoing": "Keep it going",
   "streakCurrentLabel": "Current",
@@ -129,6 +174,12 @@
   "settingsAppearanceHeader": "Appearance",
   "appearanceLight": "Light",
   "appearanceDark": "Dark",
+  "skyFull": "Living sky",
+  "skyFullDesc": "Full sunrise and sunset colour, dawn purples and evening reds.",
+  "skyCalm": "Calm sky",
+  "skyCalmDesc": "The same light, without the reds and purples. Steel blue to pale gold.",
+  "skyWarm": "Golden sky",
+  "skyWarmDesc": "Amber sunrises and sundowns, honey at noon, warm charcoal at night.",
   "settingsAccentHeader": "Accent colour",
   "accentCustomHue": "Custom hue",
   "accentDerivedTokens": "Derived tokens",
@@ -146,17 +197,29 @@
   "qiblaFacingLabel": "Facing the Qibla",
   "qiblaTurnLeftLabel": "Turn {degrees}° left",
   "@qiblaTurnLeftLabel": {
-    "placeholders": { "degrees": { "type": "int" } }
+    "placeholders": {
+      "degrees": {
+        "type": "int"
+      }
+    }
   },
   "qiblaTurnRightLabel": "Turn {degrees}° right",
   "@qiblaTurnRightLabel": {
-    "placeholders": { "degrees": { "type": "int" } }
+    "placeholders": {
+      "degrees": {
+        "type": "int"
+      }
+    }
   },
   "qiblaHeadingLabel": "Heading",
   "qiblaDistanceLabel": "To Mecca",
   "qiblaDistanceKm": "{km} km",
   "@qiblaDistanceKm": {
-    "placeholders": { "km": { "type": "int" } }
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
   },
   "qiblaShortLabel": "Qibla",
   "tasbihTargetLabel": "Target",
@@ -164,8 +227,230 @@
   "prayerTimesSubtitle": "{city} · {time}",
   "@prayerTimesSubtitle": {
     "placeholders": {
-      "city": { "type": "String" },
-      "time": { "type": "String" }
+      "city": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
     }
-  }
+  },
+  "navQuran": "Quran",
+  "quranTitle": "Quran",
+  "quranVersesLabel": "{count} verses",
+  "@quranVersesLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quranMeccan": "Meccan",
+  "quranMedinan": "Medinan",
+  "quranContinueReadingLabel": "Continue reading",
+  "quranContinueReadingSubtitle": "{surah} · Ayah {verse}",
+  "@quranContinueReadingSubtitle": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "verse": {
+        "type": "int"
+      }
+    }
+  },
+  "quranLoadErrorMessage": "Couldn't load the Quran. Check your connection and try again.",
+  "quranPlayAyahTooltip": "Play recitation",
+  "quranPauseAyahTooltip": "Pause recitation",
+  "quranBookmarkAyahTooltip": "Bookmark this ayah",
+  "tasbihTapAnywhere": "Tap anywhere",
+  "tasbihRoundLabel": "Round {current} of {total}",
+  "@tasbihRoundLabel": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tasbihVibrationHint": "Vibrates on every tap",
+  "beadDots": "Dots",
+  "beadRings": "Rings",
+  "beadPearls": "Pearls",
+  "beadBars": "Bars",
+  "settingsCountdownHeader": "Countdown",
+  "countdownFormatCompact": "2h 36m",
+  "countdownFormatLong": "2 hours 36 minutes",
+  "unitHourShort": "h",
+  "unitMinuteShort": "m",
+  "unitHourLong": "{count,plural,one{hour}other{hours}}",
+  "@unitHourLong": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unitMinuteLong": "{count,plural,one{minute}other{minutes}}",
+  "@unitMinuteLong": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "untilPrayerLabel": "until {prayer}",
+  "@untilPrayerLabel": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "nowLabel": "Now",
+  "beginLabel": "Begin",
+  "tasbihShortLabel": "Tasbih",
+  "tasbihTodayLabel": "{count} today",
+  "@tasbihTodayLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "savedCountLabel": "{count} saved",
+  "@savedCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "previousLabel": "Previous",
+  "quranSearchHint": "Search surah…",
+  "settingsLocationLabel": "Location",
+  "settingsVersionLabel": "Version",
+  "quranTajweedTooltip": "Tajweed colours",
+  "quranTypographyTooltip": "Text size & font",
+  "quranTypographyTitle": "Reading text",
+  "quranFontLabel": "Arabic font",
+  "quranFontSizeLabel": "Text size",
+  "quranWordByWordTooltip": "Word by word",
+  "quranRecitationLoadErrorMessage": "Couldn't load this recitation. Check your connection.",
+  "settingsQuranHeader": "Quran",
+  "settingsReciterLabel": "Reciter",
+  "settingsTajweedLabel": "Tajweed colours",
+  "settingsWordByWordLabel": "Word-by-word translation",
+  "backgroundSky": "Live sky",
+  "backgroundBlack": "Black",
+  "backgroundMidnight": "Midnight",
+  "backgroundSand": "Sand",
+  "backgroundOlive": "Olive",
+  "backgroundPlum": "Plum",
+  "backgroundRose": "Rose",
+  "backgroundBlush": "Blush",
+  "zakatTitle": "Zakat",
+  "zakatEntrySubtitle": "Nisab & calculator",
+  "zakatNisabHeader": "Nisab threshold",
+  "zakatGoldNisab": "Gold nisab",
+  "zakatSilverNisab": "Silver nisab",
+  "zakatNisabDetail": "{grams} g at {price} / g",
+  "@zakatNisabDetail": {
+    "placeholders": { "grams": { "type": "int" }, "price": { "type": "String" } }
+  },
+  "zakatPricesAsOf": "Metal prices as of {when}",
+  "@zakatPricesAsOf": {
+    "placeholders": { "when": { "type": "String" } }
+  },
+  "zakatYourWealthHeader": "Your wealth",
+  "zakatAssetsLabel": "Zakatable assets",
+  "zakatAssetsHint": "Cash, gold, silver, stocks, business goods",
+  "zakatLiabilitiesLabel": "Liabilities",
+  "zakatLiabilitiesHint": "Debts due now",
+  "zakatDueLabel": "Zakat due (2.5%)",
+  "zakatNotDueLabel": "Below nisab — no zakat due",
+  "zakatSummary": "Net wealth {net} against a nisab of {nisab}.",
+  "@zakatSummary": {
+    "placeholders": { "net": { "type": "String" }, "nisab": { "type": "String" } }
+  },
+  "zakatDisclaimer": "A guide, not a fatwa: nisab is priced from live gold and silver, and scholars differ on which threshold and which assets apply. Ask a scholar for your situation.",
+  "zakatNoPricesMessage": "Nisab is priced in live gold and silver, so this needs the internet once. Connect and try again — the last prices are then kept for offline use.",
+  "duasTitle": "Duas",
+  "duasSubtitle": "Supplications for every occasion",
+  "duasSearchHint": "Search occasions…",
+  "hadithLibraryTitle": "Hadith",
+  "hadithLibrarySubtitle": "{count} collections, read offline",
+  "@hadithLibrarySubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hadithCountLabel": "{count} hadith",
+  "@hadithCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hadithFreeSpaceLabel": "Free space",
+  "hadithFreeSpaceConfirmMessage": "Free the space used by {book}? It stays available offline and is prepared again next time you open it.",
+  "@hadithFreeSpaceConfirmMessage": {
+    "placeholders": {
+      "book": {
+        "type": "String"
+      }
+    }
+  },
+  "hadithPrepareErrorMessage": "Couldn't open this book. Try again.",
+  "hadithPreparingMessage": "Preparing this book…",
+  "hadithSearchHint": "Search this book…",
+  "hadithSearchNoResults": "Nothing found.",
+  "hadithChaptersLabel": "{count} chapters",
+  "@hadithChaptersLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hadithNumberLabel": "Hadith {number}",
+  "@hadithNumberLabel": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "hadithGradeLabel": "Grade",
+  "hadithReferenceLabel": "Reference",
+  "hadithExplanationLabel": "Explanation",
+  "cancelLabel": "Cancel",
+  "hadithAttribution": "Text from Tohed (en.tohed.com)",
+  "quranTajweedLegendTooltip": "Colour key",
+  "quranTajweedLegendTitle": "Tajweed colour key",
+  "quranTajweedLegendNote": "A rule colours every letter it acts on — including the letter a nūn or tanwīn hides into or merges with, which is why the next word can begin in the same colour. Colours follow quran.com, lightened only enough to stay readable on a dark page.",
+  "quranHighlightWordsLabel": "Highlight words while playing",
+  "quranHighlightAccuracyNote": "Word timings come from QUL and are not equally precise for every reciter. If the highlight drifts, switch it off — playback still moves ayah by ayah.",
+  "quranTranslationLabel": "Translation",
+  "quranTranslationSearchHint": "Search language or translator…",
+  "quranTranslationLoadErrorMessage": "Couldn't load the translation list. Check your connection.",
+  "quranAyahSearchHint": "Search surah, ayah or meaning…",
+  "quranSearchSurahsTab": "Surahs",
+  "quranSearchAyahsTab": "Ayahs",
+  "quranSearchAyahsEmpty": "Nothing found. Try fewer words.",
+  "quranSearchAyahsHint": "Type a word from the Arabic or the translation.",
+  "hadithChaptersTooltip": "Chapters",
+  "hadithReadAllLabel": "Read all",
+  "hadithChaptersTitle": "Chapters",
+  "duasMachineTranslationNote": "Translated automatically. The Arabic is the source; the English is the reference translation.",
+  "settingsDisclaimer": "Any resemblance in design, naming or features to other apps or websites is coincidental — this app's design and code were researched and built with AI assistance.",
+  "machineTranslationNote": "Translated automatically. The Arabic narration is the source.",
+  "quranPaletteMushaf": "Mushaf colours",
+  "quranPaletteQul": "Rule colours",
+  "azkarDetailsHint": "The narration this dhikr comes from, and its reference."
 }
